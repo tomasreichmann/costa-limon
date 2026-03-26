@@ -223,15 +223,18 @@
   gap: 0.35rem;
 }
 
-.map-popup-badges span {
-  border-radius: 999px;
-  padding: 0.3rem 0.7rem;
-  background: color-mix(in srgb, var(--color-primary-soft) 60%, white 40%);
-  color: var(--color-primary-ink);
-  font-family: var(--font-label);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1;
+.map-popup-badge {
+  padding: 0.35rem 0.72rem;
+  font-size: 0.92rem;
+}
+
+.map-popup-badge .trip-badge__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.map-popup-badge__label {
+  min-width: 0;
 }
 
 .map-popup a {

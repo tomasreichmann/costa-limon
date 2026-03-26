@@ -5,6 +5,11 @@ import { withBase } from "./urls";
 
 export type TripEntry = CollectionEntry<"trips">;
 
+export type TripPreviewBadge = {
+  icon: "stroller" | "route" | "difficulty" | "playground";
+  label: string;
+};
+
 export type TripMarker = {
   id: string;
   title: string;
@@ -12,7 +17,7 @@ export type TripMarker = {
   url: string;
   lat: number;
   lng: number;
-  badges: string[];
+  badges: TripPreviewBadge[];
   current?: boolean;
 };
 
@@ -61,14 +66,14 @@ export function getDistanceLabel(trip: TripEntry) {
 }
 
 export function getPreviewBadges(trip: TripEntry) {
-  const badges = [
-    strollerLabels[trip.data.strollerAccess],
-    getDistanceLabel(trip),
-    difficultyLabels[trip.data.difficulty],
+  const badges: TripPreviewBadge[] = [
+    { icon: "stroller", label: strollerLabels[trip.data.strollerAccess] },
+    { icon: "route", label: getDistanceLabel(trip) },
+    { icon: "difficulty", label: difficultyLabels[trip.data.difficulty] },
   ];
 
   if (trip.data.playground !== "no") {
-    badges.push(playgroundLabels[trip.data.playground]);
+    badges.push({ icon: "playground", label: playgroundLabels[trip.data.playground] });
   }
 
   return badges.slice(0, 4);

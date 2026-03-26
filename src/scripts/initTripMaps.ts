@@ -1,4 +1,5 @@
 import L from "leaflet";
+import type { TripPreviewBadge } from "../lib/trips";
 
 type MarkerConfig = {
   id: string;
@@ -7,7 +8,7 @@ type MarkerConfig = {
   url: string;
   lat: number;
   lng: number;
-  badges: string[];
+  badges: TripPreviewBadge[];
   current?: boolean;
 };
 
@@ -29,8 +30,116 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
+function getBadgeTitle(icon: TripPreviewBadge["icon"]) {
+  if (icon === "stroller") {
+    return "Kočárek";
+  }
+
+  if (icon === "route") {
+    return "Chůze";
+  }
+
+  if (icon === "difficulty") {
+    return "Náročnost";
+  }
+
+  return "Hřiště";
+}
+
+function renderBadgeIcon(icon: TripPreviewBadge["icon"]) {
+  if (icon === "stroller") {
+    return `
+      <svg
+        class="trip-badge__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 7h5.4a4.6 4.6 0 0 1 0 9.2H9.2" />
+        <path d="m6 7 2.2-3h3" />
+        <path d="M6 7v4.2a4.8 4.8 0 0 0 4.8 4.8h1.6" />
+        <circle cx="9" cy="18" r="1.9" />
+        <circle cx="16.5" cy="18" r="1.9" />
+      </svg>
+    `;
+  }
+
+  if (icon === "route") {
+    return `
+      <svg
+        class="trip-badge__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="6" cy="6" r="2.25" />
+        <circle cx="18" cy="18" r="2.25" />
+        <path d="M8.25 6h3.25a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h5.25" />
+      </svg>
+    `;
+  }
+
+  if (icon === "difficulty") {
+    return `
+      <svg
+        class="trip-badge__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m4.5 18 4.8-6 3.3 3.9 3.6-6 3.3 8.1" />
+        <path d="M4 18h16" />
+      </svg>
+    `;
+  }
+
+  return `
+    <svg
+      class="trip-badge__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 19 9 5h6l4 14" />
+      <path d="M8.5 9.5h7" />
+      <path d="M10 9.5v5" />
+      <path d="M14 9.5v5" />
+      <path d="M8.8 14.5h2.4" />
+      <path d="M12.8 14.5h2.4" />
+    </svg>
+  `;
+}
+
+function renderBadge(badge: TripPreviewBadge) {
+  const title = escapeHtml(getBadgeTitle(badge.icon));
+  const label = escapeHtml(badge.label);
+
+  return `
+    <span class="trip-badge map-popup-badge" title="${title}" aria-label="${title}: ${label}">
+      ${renderBadgeIcon(badge.icon)}
+      <span class="map-popup-badge__label">${label}</span>
+    </span>
+  `;
+}
+
 function renderPopup(marker: MarkerConfig, mode: MapConfig["mode"]) {
-  const badges = marker.badges.map((badge) => `<span>${escapeHtml(badge)}</span>`).join("");
+  const badges = marker.badges.map((badge) => renderBadge(badge)).join("");
   const action =
     mode === "detail" && marker.current
       ? `<span class="text-primary font-semibold">Právě jste tady</span>`
