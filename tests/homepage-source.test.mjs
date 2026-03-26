@@ -29,7 +29,7 @@ test("map header and navigation remove project meta hints", async () => {
   assert.doesNotMatch(tripsMap, /Klik otevře detail/);
 });
 
-test("trip cards and detail facts use icon-only labels with map deep links", async () => {
+test("trip cards use icon-only labels and detail page keeps the address chip above the title", async () => {
   const [tripCard, tripFacts, tripLib, detailPage] = await Promise.all([
     readFile(resolve(repoRoot, "src", "components", "TripCard.astro"), "utf8"),
     readFile(resolve(repoRoot, "src", "components", "TripFacts.astro"), "utf8"),
@@ -41,11 +41,12 @@ test("trip cards and detail facts use icon-only labels with map deep links", asy
   assert.match(tripCard, /title="Kočárek"/);
   assert.match(tripCard, /title="Parkování"/);
 
-  assert.match(tripFacts, /getMapUrl/);
-  assert.match(tripFacts, /href=\{getMapUrl\(trip\)\}/);
+  assert.doesNotMatch(tripFacts, /getMapUrl/);
+  assert.doesNotMatch(tripFacts, /icon:\s*"pin"/);
   assert.doesNotMatch(tripFacts, /<strong>\{fact\.label\}:/);
   assert.match(tripFacts, /title=\{fact\.label\}/);
 
   assert.match(detailPage, /href=\{getMapUrl\(entry\)\}/);
+  assert.match(detailPage, /<PillChip text=\{entry\.data\.addressLabel\} icon="pin"/);
   assert.match(tripLib, /yes:\s*"✔️"/);
 });
