@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: null
 walkNote: "Bez údaje"
+walkCategory: "flex"
 parking: "none"
 difficulty: "easy"
 refreshments: "Bez údaje"
+refreshmentsAvailability: "yes"
 swimming: "Bez údaje"
+swimmingAvailability: "yes"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Pasarela_a_los_ba%C3%B1os_de_lodo_en_San_Pedro_del_Pinatar%2C_vista_cercana.jpg/1920px-Pasarela_a_los_ba%C3%B1os_de_lodo_en_San_Pedro_del_Pinatar%2C_vista_cercana.jpg"
 gallery: []

@@ -1,5 +1,6 @@
 import L from "leaflet";
 import type { TripPreviewBadge } from "../lib/trips";
+import { getTripIconSvg } from "../lib/trip-icons";
 
 type MarkerConfig = {
   id: string;
@@ -14,12 +15,23 @@ type MarkerConfig = {
 
 type MapConfig = {
   markers: MarkerConfig[];
-  mode: "home" | "detail";
-  title: string;
-  subtitle: string;
+  mode: "home" | "detail" | "explorer";
+  title?: string;
+  subtitle?: string;
 };
 
-const initialized = new WeakSet<HTMLElement>();
+type TripMapState = {
+  config: MapConfig;
+  element: HTMLElement;
+  focusId: string | null;
+  map: L.Map;
+  markerInstances: Map<string, L.Marker>;
+  markersLayer: L.LayerGroup;
+  supportsHover: boolean;
+  visibleMarkers: MarkerConfig[];
+};
+
+const initialized = new WeakMap<HTMLElement, TripMapState>();
 
 function escapeHtml(value: string) {
   return value
@@ -47,83 +59,7 @@ function getBadgeTitle(icon: TripPreviewBadge["icon"]) {
 }
 
 function renderBadgeIcon(icon: TripPreviewBadge["icon"]) {
-  if (icon === "stroller") {
-    return `
-      <svg
-        class="trip-badge__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 7h5.4a4.6 4.6 0 0 1 0 9.2H9.2" />
-        <path d="m6 7 2.2-3h3" />
-        <path d="M6 7v4.2a4.8 4.8 0 0 0 4.8 4.8h1.6" />
-        <circle cx="9" cy="18" r="1.9" />
-        <circle cx="16.5" cy="18" r="1.9" />
-      </svg>
-    `;
-  }
-
-  if (icon === "route") {
-    return `
-      <svg
-        class="trip-badge__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="6" cy="6" r="2.25" />
-        <circle cx="18" cy="18" r="2.25" />
-        <path d="M8.25 6h3.25a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h5.25" />
-      </svg>
-    `;
-  }
-
-  if (icon === "difficulty") {
-    return `
-      <svg
-        class="trip-badge__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="m4.5 18 4.8-6 3.3 3.9 3.6-6 3.3 8.1" />
-        <path d="M4 18h16" />
-      </svg>
-    `;
-  }
-
-  return `
-    <svg
-      class="trip-badge__icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 19 9 5h6l4 14" />
-      <path d="M8.5 9.5h7" />
-      <path d="M10 9.5v5" />
-      <path d="M14 9.5v5" />
-      <path d="M8.8 14.5h2.4" />
-      <path d="M12.8 14.5h2.4" />
-    </svg>
-  `;
+  return getTripIconSvg(icon, "trip-badge__icon");
 }
 
 function renderBadge(badge: TripPreviewBadge) {
@@ -157,14 +93,115 @@ function renderPopup(marker: MarkerConfig, mode: MapConfig["mode"]) {
   `;
 }
 
-function createIcon(current = false) {
+function createIcon(active = false) {
   return L.divIcon({
     className: "",
-    html: `<div class="map-marker${current ? " map-marker--current" : ""}"></div>`,
-    iconSize: current ? [24, 24] : [18, 18],
-    iconAnchor: current ? [12, 12] : [9, 9],
-    popupAnchor: [0, current ? -14 : -10],
+    html: `<div class="map-marker${active ? " map-marker--current" : ""}"></div>`,
+    iconSize: active ? [24, 24] : [18, 18],
+    iconAnchor: active ? [12, 12] : [9, 9],
+    popupAnchor: [0, active ? -14 : -10],
   });
+}
+
+function fitMapToMarkers(state: TripMapState) {
+  const bounds = state.visibleMarkers.map(
+    (marker) => [marker.lat, marker.lng] as [number, number],
+  );
+
+  if (bounds.length === 1) {
+    state.map.setView(bounds[0], state.config.mode === "detail" ? 10 : 11);
+    return;
+  }
+
+  if (bounds.length > 1) {
+    state.map.fitBounds(bounds, { padding: [32, 32] });
+    return;
+  }
+
+  state.map.setView([38.3452, -0.481], 8);
+}
+
+function updateMarkerFocus(state: TripMapState, focusId: string | null) {
+  state.focusId = focusId;
+
+  state.visibleMarkers.forEach((markerConfig) => {
+    const marker = state.markerInstances.get(markerConfig.id);
+    if (!marker) {
+      return;
+    }
+
+    const isActive = Boolean(
+      markerConfig.current || markerConfig.id === state.focusId,
+    );
+    marker.setIcon(createIcon(isActive));
+
+    if (markerConfig.id === state.focusId) {
+      marker.openPopup();
+    } else if (!markerConfig.current) {
+      marker.closePopup();
+    }
+  });
+}
+
+function dispatchMarkerSelected(state: TripMapState, markerId: string) {
+  state.element.dispatchEvent(
+    new CustomEvent("trip-map:marker-selected", {
+      bubbles: true,
+      detail: { id: markerId },
+    }),
+  );
+}
+
+function renderVisibleMarkers(state: TripMapState, fitBounds = true) {
+  state.markersLayer.clearLayers();
+  state.markerInstances.clear();
+
+  state.visibleMarkers.forEach((markerConfig) => {
+    const latLng = L.latLng(markerConfig.lat, markerConfig.lng);
+    const marker = L.marker(latLng, {
+      icon: createIcon(
+        Boolean(markerConfig.current || markerConfig.id === state.focusId),
+      ),
+      keyboard: true,
+    }).addTo(state.markersLayer);
+
+    marker.bindPopup(renderPopup(markerConfig, state.config.mode), {
+      closeButton: false,
+      autoPanPadding: [24, 24],
+      offset: [0, -8],
+    });
+
+    if (state.supportsHover && state.config.mode === "home") {
+      marker.on("mouseover", () => marker.openPopup());
+      marker.on("mouseout", () => marker.closePopup());
+      marker.on("click", () => {
+        window.location.href = markerConfig.url;
+      });
+    } else {
+      marker.on("click", () => {
+        if (state.config.mode === "explorer") {
+          updateMarkerFocus(state, markerConfig.id);
+          dispatchMarkerSelected(state, markerConfig.id);
+        }
+      });
+    }
+
+    state.markerInstances.set(markerConfig.id, marker);
+  });
+
+  if (fitBounds) {
+    fitMapToMarkers(state);
+  }
+
+  if (state.focusId) {
+    updateMarkerFocus(state, state.focusId);
+  } else {
+    const currentMarker = state.visibleMarkers.find((marker) => marker.current);
+
+    if (currentMarker) {
+      updateMarkerFocus(state, currentMarker.id);
+    }
+  }
 }
 
 function initMap(element: HTMLElement) {
@@ -186,44 +223,36 @@ function initMap(element: HTMLElement) {
     attribution: "&copy; OpenStreetMap contributors",
   }).addTo(map);
 
-  const bounds: [number, number][] = [];
-  const supportsHover = window.matchMedia("(hover: hover)").matches && !("ontouchstart" in window);
+  const state: TripMapState = {
+    config,
+    element,
+    focusId: null,
+    map,
+    markerInstances: new Map(),
+    markersLayer: L.layerGroup().addTo(map),
+    supportsHover:
+      window.matchMedia("(hover: hover)").matches &&
+      !("ontouchstart" in window),
+    visibleMarkers: [...config.markers],
+  };
 
-  config.markers.forEach((markerConfig) => {
-    const latLng = L.latLng(markerConfig.lat, markerConfig.lng);
-    bounds.push([markerConfig.lat, markerConfig.lng]);
+  renderVisibleMarkers(state);
 
-    const marker = L.marker(latLng, {
-      icon: createIcon(Boolean(markerConfig.current)),
-      keyboard: true,
-    }).addTo(map);
-
-    marker.bindPopup(renderPopup(markerConfig, config.mode), {
-      closeButton: false,
-      autoPanPadding: [24, 24],
-      offset: [0, -8],
-    });
-
-    if (supportsHover && config.mode === "home") {
-      marker.on("mouseover", () => marker.openPopup());
-      marker.on("mouseout", () => marker.closePopup());
-      marker.on("click", () => {
-        window.location.href = markerConfig.url;
-      });
-    } else if (markerConfig.current) {
-      marker.openPopup();
-    }
+  element.addEventListener("trip-map:set-markers", (event) => {
+    const detail = (
+      event as CustomEvent<{ markers: MarkerConfig[]; focusId?: string | null }>
+    ).detail;
+    state.visibleMarkers = detail.markers;
+    state.focusId = detail.focusId ?? null;
+    renderVisibleMarkers(state);
   });
 
-  if (bounds.length === 1) {
-    map.setView(bounds[0], config.mode === "detail" ? 10 : 11);
-  } else if (bounds.length > 1) {
-    map.fitBounds(bounds, { padding: [32, 32] });
-  } else {
-    map.setView([38.3452, -0.481], 8);
-  }
+  element.addEventListener("trip-map:focus-marker", (event) => {
+    const detail = (event as CustomEvent<{ id: string | null }>).detail;
+    updateMarkerFocus(state, detail.id ?? null);
+  });
 
-  initialized.add(element);
+  initialized.set(element, state);
 }
 
 function bootstrapMaps() {

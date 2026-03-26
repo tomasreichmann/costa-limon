@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m, dle počtu zastávek"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Orihuela_-_Murales_de_San_Isidro_08.jpg/1920px-Orihuela_-_Murales_de_San_Isidro_08.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km, možnost delších okruhů po centru"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (kavárny, cukrárny a restaurace)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Catedral_de_Santa_Mar%C3%ADa%2C_Murcia%2C_Espa%C3%B1a%2C_2022-07-12%2C_DD_33-35_HDR.jpg/1920px-Catedral_de_Santa_Mar%C3%ADa%2C_Murcia%2C_Espa%C3%B1a%2C_2022-07-12%2C_DD_33-35_HDR.jpg"
 gallery: []

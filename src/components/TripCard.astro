@@ -1,7 +1,13 @@
 ---
 import PillChip from "./PillChip.astro";
+import TripFactPill from "./TripFactPill.astro";
 import type { TripEntry } from "../lib/trips";
-import { formatParking, formatStroller, getDistanceLabel, getTripUrl } from "../lib/trips";
+import {
+  formatParking,
+  formatStroller,
+  getDistanceLabel,
+  getTripUrl,
+} from "../lib/trips";
 import { toPublicAssetUrl } from "../lib/urls";
 
 interface Props {
@@ -31,66 +37,39 @@ const heroImageSrc = toPublicAssetUrl(
           class="bg-primary-soft text-primary-ink"
         />
       </div>
-      <div class="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(37,26,1,0.72))] p-5">
-        <h3 class="font-headline text-2xl font-medium text-white">{trip.data.title}</h3>
+      <div
+        class="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(37,26,1,0.72))] p-5"
+      >
+        <h3 class="font-headline text-2xl font-medium text-white">
+          {trip.data.title}
+        </h3>
       </div>
     </div>
 
     <div class="grid gap-4 p-6">
       <p class="text-sm leading-7 text-text-soft">{trip.data.excerpt}</p>
       <div class="flex flex-wrap gap-2">
-        <span class="trip-badge" title="Chůze" aria-label={`Chůze: ${getDistanceLabel(trip)}`}>
-          <svg
-            class="trip-badge__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="6" cy="6" r="2.25" />
-            <circle cx="18" cy="18" r="2.25" />
-            <path d="M8.25 6h3.25a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h5.25" />
-          </svg>
-          <span>{getDistanceLabel(trip)}</span>
-        </span>
-        <span class="trip-badge" title="Kočárek" aria-label={`Kočárek: ${formatStroller(trip.data.strollerAccess)}`}>
-          <svg
-            class="trip-badge__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 7h5.4a4.6 4.6 0 0 1 0 9.2H9.2" />
-            <path d="m6 7 2.2-3h3" />
-            <path d="M6 7v4.2a4.8 4.8 0 0 0 4.8 4.8h1.6" />
-            <circle cx="9" cy="18" r="1.9" />
-            <circle cx="16.5" cy="18" r="1.9" />
-          </svg>
-          <span>{formatStroller(trip.data.strollerAccess)}</span>
-        </span>
-        <span class="trip-badge" title="Parkování" aria-label={`Parkování: ${formatParking(trip.data.parking)}`}>
-          <svg
-            class="trip-badge__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="4.5" y="4.5" width="15" height="15" rx="4" />
-            <path d="M10 15.5V8.5h3.3a2.25 2.25 0 0 1 0 4.5H10" />
-          </svg>
-          <span>{formatParking(trip.data.parking)}</span>
-        </span>
+        <TripFactPill
+          icon="route"
+          iconClass="trip-badge__icon"
+          text={getDistanceLabel(trip)}
+          title="Chůze"
+          ariaLabel={`Chůze: ${getDistanceLabel(trip)}`}
+        />
+        <TripFactPill
+          icon="stroller"
+          iconClass="trip-badge__icon"
+          text={formatStroller(trip.data.strollerAccess)}
+          title="Kočárek"
+          ariaLabel={`Kočárek: ${formatStroller(trip.data.strollerAccess)}`}
+        />
+        <TripFactPill
+          icon="parking"
+          iconClass="trip-badge__icon"
+          text={formatParking(trip.data.parking)}
+          title="Parkování"
+          ariaLabel={`Parkování: ${formatParking(trip.data.parking)}`}
+        />
       </div>
     </div>
   </a>

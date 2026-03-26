@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km dle trasy"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (kavárny, pekárny, restaurace)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/8/86/Catedral_de_Orihuela%2C_Alicante.jpg"
 gallery: []

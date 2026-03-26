@@ -1,0 +1,333 @@
+---
+import Footer from "../../../components/Footer.astro";
+import Header from "../../../components/Header.astro";
+import TripCard from "../../../components/TripCard.astro";
+import TripIcon from "../../../components/TripIcon.astro";
+import TripsMap from "../../../components/TripsMap.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import {
+  getFeaturedTrips,
+  getTripFilterOptions,
+  getTrips,
+  toExplorerItem,
+} from "../../../lib/trips";
+import { toPublicAssetUrl } from "../../../lib/urls";
+
+const trips = await getTrips("cs");
+const featuredTrips = getFeaturedTrips(trips, 1);
+const explorerItems = trips.map((trip) => toExplorerItem(trip));
+const explorerConfig = JSON.stringify({ items: explorerItems });
+const filterOptions = getTripFilterOptions();
+const heroImageSrc = toPublicAssetUrl(
+  featuredTrips[0]?.data.heroImage ??
+    "/images/placeholders/costa-limon-landscape.svg",
+);
+---
+
+<BaseLayout
+  title="Costa Limón | Výlety podle kočárku, chůze a dalších filtrů"
+  description="Procházejte rodinné výlety po Costa Blanca a okolí podle kočárku, délky chůze, koupání, občerstvení a dalších praktických parametrů."
+>
+  <Header currentPath={Astro.url.pathname} />
+
+  <main>
+    <section
+      class="relative left-1/2 right-1/2 -mx-[50vw] w-screen overflow-hidden"
+    >
+      <img
+        src={heroImageSrc}
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-[linear-gradient(180deg,rgba(37,26,1,0.48),rgba(37,26,1,0.3)_24%,rgba(37,26,1,0.74)_100%)] lg:bg-[linear-gradient(90deg,rgba(37,26,1,0.86),rgba(37,26,1,0.72)_46%,rgba(37,26,1,0.44)_72%,rgba(37,26,1,0.2))]"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,202,69,0.18),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(177,254,77,0.14),transparent_28%)]"
+      >
+      </div>
+
+      <div class="page-shell relative py-10 sm:py-14 lg:py-16">
+        <div class="grid gap-4 lg:max-w-[68rem]">
+          <div class="section-label text-secondary-soft">Trip Explorer</div>
+          <h1
+            class="font-headline text-4xl font-medium leading-[1.02] text-white sm:text-5xl lg:text-6xl"
+          >
+            Najděte výlet, který sedne dnešnímu tempu
+          </h1>
+          <p class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
+            Filtrovat můžete podle kočárku, délky chůze, parkování, náročnosti,
+            občerstvení, koupání i hřiště. Výsledky i mapa reagují hned a odkaz
+            se dá snadno poslat dál.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      data-trip-explorer
+      data-trip-explorer-config={explorerConfig}
+      class="page-shell grid gap-6 py-8 sm:py-10 lg:gap-8 lg:py-12"
+    >
+      <div class="section-card overflow-hidden">
+        <form
+          data-trip-filter-form
+          class="grid gap-5 px-5 py-5 sm:px-6 sm:py-6"
+        >
+          <div class="grid gap-2">
+            <label for="trip-search" class="section-label">Najít výlet</label>
+            <input
+              id="trip-search"
+              name="q"
+              type="search"
+              placeholder="Třeba laguna, město, pláž nebo Alicante"
+              class="explorer-control"
+              data-trip-filter-control
+            />
+          </div>
+
+          <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="stroller" class="explorer-label__icon" />
+                <span>Kočárek</span>
+              </span>
+              <select
+                name="stroller"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.stroller.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="route" class="explorer-label__icon" />
+                <span>Chůze</span>
+              </span>
+              <select
+                name="walk"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.walk.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="parking" class="explorer-label__icon" />
+                <span>Parkování</span>
+              </span>
+              <select
+                name="parking"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.parking.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="difficulty" class="explorer-label__icon" />
+                <span>Náročnost</span>
+              </span>
+              <select
+                name="difficulty"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.difficulty.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="refreshments" class="explorer-label__icon" />
+                <span>Občerstvení</span>
+              </span>
+              <select
+                name="refreshments"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.refreshments.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="swimming" class="explorer-label__icon" />
+                <span>Koupání</span>
+              </span>
+              <select
+                name="swimming"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.swimming.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <label class="grid gap-2">
+              <span class="explorer-label explorer-label--with-icon">
+                <TripIcon icon="playground" class="explorer-label__icon" />
+                <span>Hřiště</span>
+              </span>
+              <select
+                name="playground"
+                class="explorer-control"
+                data-trip-filter-control
+              >
+                <option value="">Vše</option>
+                {
+                  filterOptions.playground.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))
+                }
+              </select>
+            </label>
+
+            <div class="grid gap-2">
+              <span class="explorer-label">Stav</span>
+              <div class="flex items-end gap-3">
+                <div class="grid gap-1">
+                  <div
+                    data-trip-results-count
+                    class="font-headline text-3xl font-medium text-text"
+                  >
+                    {trips.length} výletů
+                  </div>
+                  <p class="text-sm leading-6 text-text-soft">
+                    Výsledky se přepínají okamžitě.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="secondary-cta !px-4 !py-2 !text-base"
+                  data-trip-clear-filters
+                  hidden
+                >
+                  Vyčistit
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-trip-active-summary class="flex flex-wrap gap-2">
+            <p class="text-sm text-text-soft">
+              Bez aktivních filtrů. Zobrazujeme všechny výlety.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="trip-view-toggle flex items-center gap-2 lg:hidden">
+        <button
+          type="button"
+          data-trip-mobile-view="list"
+          data-active="true"
+          aria-pressed="true"
+          class="trip-view-toggle__button"
+        >
+          Seznam
+        </button>
+        <button
+          type="button"
+          data-trip-mobile-view="map"
+          data-active="false"
+          aria-pressed="false"
+          class="trip-view-toggle__button"
+        >
+          Mapa
+        </button>
+      </div>
+
+      <div
+        class="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(21rem,0.95fr)] lg:items-start"
+      >
+        <div data-trip-results-panel class="grid gap-5">
+          <div
+            data-trip-empty-state
+            class="section-card grid gap-3 px-5 py-6 text-center sm:px-6"
+            hidden
+          >
+            <div class="section-label">Žádná shoda</div>
+            <p class="text-base leading-7 text-text-soft">
+              Tuhle kombinaci jsme zatím nenašli. Zkuste ubrat jeden filtr nebo
+              změnit hledané slovo.
+            </p>
+          </div>
+
+          <ul data-trip-results class="grid gap-6 xl:grid-cols-2">
+            {
+              trips.map((trip, index) => (
+                <li
+                  data-trip-card-id={explorerItems[index].id}
+                  class="trip-explorer-card"
+                >
+                  <TripCard
+                    trip={trip}
+                    eyebrow={
+                      trip.data.featured ? "Doporučený tip" : "V katalogu"
+                    }
+                    eyebrowIcon={trip.data.featured ? "sun" : "map"}
+                  />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div data-trip-map-panel>
+          <TripsMap
+            markers={explorerItems.map((item) => item.marker)}
+            mode="explorer"
+            heightClass="h-[24rem] md:h-[28rem] lg:h-[36rem]"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    import "../../../scripts/initTripExplorer";
+  </script>
+</BaseLayout>

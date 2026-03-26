@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: null
 walkNote: "minimum"
+walkCategory: "flex"
 parking: "limited"
 difficulty: "easy"
 refreshments: "ano (kavárny a restaurace v okolí)"
+refreshmentsAvailability: "limited"
 swimming: "ne (pláže v docházkové vzdálenosti)"
+swimmingAvailability: "limited"
 playground: "yes"
 heroImage: "/images/trips/akvarium-santa-pola.jpg"
 gallery: []

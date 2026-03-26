@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 1
 walkNote: "cca 500–1000 m, možnost delších tras"
+walkCategory: "short"
 parking: "paid"
 difficulty: "moderate"
 refreshments: "ano (restaurace a kavárny ve vesnici)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Castillo%2C_Guadalest%2C_Alicante%2C_Espa%C3%B1a%2C_2023-01-21%2C_DD_27.jpg/1920px-Castillo%2C_Guadalest%2C_Alicante%2C_Espa%C3%B1a%2C_2023-01-21%2C_DD_27.jpg"
 gallery: []

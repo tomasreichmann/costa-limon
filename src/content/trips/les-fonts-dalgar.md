@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 1
 walkNote: "cca 1 km, s možností kratších okruhů"
+walkCategory: "short"
 parking: "paid"
 difficulty: "hard"
 refreshments: "ano (restaurace a stánky u vstupu)"
+refreshmentsAvailability: "yes"
 swimming: "ano (přírodní bazénky pod vodopády)"
+swimmingAvailability: "yes"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Les_Fonts_de_l%27Algar-8.jpg/1920px-Les_Fonts_de_l%27Algar-8.jpg"
 gallery: []

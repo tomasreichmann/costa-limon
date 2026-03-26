@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km po centru"
+walkCategory: "medium"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ano (kavárny, restaurace a cukrárny v centru)"
+refreshmentsAvailability: "yes"
 swimming: "ano (městské pláže v docházkové vzdálenosti)"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "/images/trips/altea.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km, možnost delších okruhů"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "moderate"
 refreshments: "ano (restaurace, kavárny a cukrárny v centru)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Lorca-Castillo.jpg/1920px-Lorca-Castillo.jpg"
 gallery: []

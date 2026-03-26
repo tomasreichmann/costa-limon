@@ -52,7 +52,9 @@ function runCommand(command, args) {
         return;
       }
 
-      rejectPromise(new Error(`Command failed with exit code ${code}\n${stderr}`));
+      rejectPromise(
+        new Error(`Command failed with exit code ${code}\n${stderr}`),
+      );
     });
   });
 }
@@ -81,7 +83,10 @@ test("build output keeps Czech diacritics intact", async () => {
   await rm(resolve(repoRoot, "dist"), { force: true, recursive: true });
   await runCommand("npm", ["run", "build"]);
 
-  const murciaPage = await readFile(resolve(repoRoot, "dist", "cs", "vylet", "murcia-mesto", "index.html"), "utf8");
+  const murciaPage = await readFile(
+    resolve(repoRoot, "dist", "cs", "vylet", "murcia-mesto", "index.html"),
+    "utf8",
+  );
 
   assert.match(murciaPage, /Murcia je .*živé historické město/s);
 

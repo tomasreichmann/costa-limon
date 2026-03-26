@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 0.8
 walkNote: "cca 500–800 m, možnost delších okruhů"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Parque_del_Palmeral_-12.jpg/1920px-Parque_del_Palmeral_-12.jpg"
 gallery: []

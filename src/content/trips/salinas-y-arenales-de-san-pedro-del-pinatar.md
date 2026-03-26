@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 0.8
 walkNote: "okruh cca 800m, možnost delších tras"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ne"
+refreshmentsAvailability: "no"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Salinas_de_San_Pedro_del_Pinatar_%281%29.jpg/1920px-Salinas_de_San_Pedro_del_Pinatar_%281%29.jpg"
 gallery: []

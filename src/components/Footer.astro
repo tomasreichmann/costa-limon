@@ -4,7 +4,7 @@ import { withBase } from "../lib/urls";
 const logoSrc = withBase("/images/costa-limon-symbol.png");
 const mapHref = withBase("/cs/#mapa");
 const featuredHref = withBase("/cs/#doporucene");
-const aboutHref = withBase("/cs/#o-projektu");
+const explorerHref = withBase("/cs/vylety/");
 ---
 
 <footer class="mt-24 border-t border-border/70 bg-white/55 py-12">
@@ -15,17 +15,22 @@ const aboutHref = withBase("/cs/#o-projektu");
           <img src={logoSrc} alt="" class="h-11 w-11 object-contain" />
         </span>
         <div>
-          <div class="font-headline text-xl font-medium text-text">Costa Limón</div>
+          <div class="font-headline text-xl font-medium text-text">
+            Costa Limón
+          </div>
           <p class="text-sm text-text-soft">
-            Praktické tipy na výlety po španělském pobřeží pro rodiny s malými dětmi.
+            Praktické tipy na výlety po španělském pobřeží pro rodiny s malými
+            dětmi.
           </p>
         </div>
       </div>
       <p class="max-w-2xl text-sm leading-7 text-text-soft">
-        &copy; Zuzana Hernandez 2026</p>
+        &copy; Zuzana Hernandez 2026
+      </p>
     </div>
 
     <div class="grid gap-3 text-sm text-text-soft">
+      <a href={explorerHref}>Všechny výlety</a>
       <a href={mapHref}>Prozkoumat mapu</a>
       <a href={featuredHref}>Doporučené výlety</a>
     </div>

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "partial"
 walkKm: 3
 walkNote: "cca 1–3 km, možnost delších okruhů po parku"
+walkCategory: "long"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ne (doporučeno vzít vlastní svačinu, restaurace mimo park)"
+refreshmentsAvailability: "no"
 swimming: "ano (přírodní pláže s jemným pískem)"
+swimmingAvailability: "yes"
 playground: "no"
 heroImage: "/images/trips/calblanque-monte-de-las-cenizas-y-pena-del-aguila.jpg"
 gallery: []

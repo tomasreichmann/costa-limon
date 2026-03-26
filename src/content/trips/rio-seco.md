@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 3
 walkNote: "cca 1–3 km dle zvolené trasy"
+walkCategory: "long"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ne"
+refreshmentsAvailability: "no"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/5/5b/R%C3%ADo_Seco_%28Alicante%29.jpg"
 gallery: []

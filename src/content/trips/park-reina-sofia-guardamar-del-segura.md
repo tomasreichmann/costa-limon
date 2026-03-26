@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: null
 walkNote: "-"
+walkCategory: "flex"
 parking: "limited"
 difficulty: "easy"
 refreshments: "kavárny a restaurace v docházkové vzdálenosti"
+refreshmentsAvailability: "limited"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Guardamar_del_Segura_-_Parque_Reina_Sof%C3%ADa.jpg/1920px-Guardamar_del_Segura_-_Parque_Reina_Sof%C3%ADa.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: null
 walkNote: "-"
+walkCategory: "flex"
 parking: "free"
 difficulty: "easy"
 refreshments: "v sezoně beach bar na pláži"
+refreshmentsAvailability: "limited"
 swimming: "ano (jemný písek a mělké vstupy do moře vhodné pro děti)"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/%C2%AE_S.D._ORIHUELA_COSTA-_PLAYA_FLAMENCA_-_VISTAS_-_panoramio.jpg/1920px-%C2%AE_S.D._ORIHUELA_COSTA-_PLAYA_FLAMENCA_-_VISTAS_-_panoramio.jpg"
 gallery: []

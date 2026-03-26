@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 0.8
 walkNote: "cca 500–800 m po pobřeží"
+walkCategory: "short"
 parking: "limited"
 difficulty: "easy"
 refreshments: "ano, sezónní beach bar"
+refreshmentsAvailability: "limited"
 swimming: "ano (mělká a klidná voda vhodná pro děti)"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Playa_de_los_Na%C3%BAfragos_in_Torrevieja%2C_Alicante%2C_Spain%2C_2022_January.jpg/1920px-Playa_de_los_Na%C3%BAfragos_in_Torrevieja%2C_Alicante%2C_Spain%2C_2022_January.jpg"
 gallery: []

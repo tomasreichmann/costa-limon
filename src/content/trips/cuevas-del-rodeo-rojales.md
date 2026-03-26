@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "partial"
 walkKm: 0.8
 walkNote: "cca 400–800 m"
+walkCategory: "short"
 parking: "free"
 difficulty: "moderate"
 refreshments: "většinou ne (otevřené jsou kavárny v centru Rojales)"
+refreshmentsAvailability: "limited"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/The_Rojales_caves_in_Spain_eller_grottene_i_Rojales_i_Spania-49.JPG/1920px-The_Rojales_caves_in_Spain_eller_grottene_i_Rojales_i_Spania-49.JPG"
 gallery: []

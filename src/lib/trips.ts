@@ -1,12 +1,32 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import { haversineDistanceKm } from "./geo";
+import {
+  createTripSearchText,
+  getTripFilterOptions as getTripFilterOptionsImpl,
+  type TripExplorerFilters as TripExplorerFiltersType,
+  type TripExplorerItem as TripExplorerItemType,
+} from "./trip-filters";
+import type { TripFactIcon } from "./trip-icons";
 import { withBase } from "./urls";
 
 export type TripEntry = CollectionEntry<"trips">;
+export type TripExplorerFilters = {
+  q: TripExplorerFiltersType["q"];
+  stroller: TripExplorerFiltersType["stroller"];
+  walk: TripExplorerFiltersType["walk"];
+  parking: TripExplorerFiltersType["parking"];
+  difficulty: TripExplorerFiltersType["difficulty"];
+  refreshments: TripExplorerFiltersType["refreshments"];
+  swimming: TripExplorerFiltersType["swimming"];
+  playground: TripExplorerFiltersType["playground"];
+};
 
 export type TripPreviewBadge = {
-  icon: "stroller" | "route" | "difficulty" | "playground";
+  icon: Extract<
+    TripFactIcon,
+    "stroller" | "route" | "difficulty" | "playground"
+  >;
   label: string;
 };
 
@@ -19,6 +39,10 @@ export type TripMarker = {
   lng: number;
   badges: TripPreviewBadge[];
   current?: boolean;
+};
+
+export type TripExplorerItem = TripExplorerItemType & {
+  marker: TripMarker;
 };
 
 const strollerLabels = {
@@ -40,8 +64,15 @@ const playgroundLabels = {
 } as const;
 
 export async function getTrips(locale = "cs") {
-  const entries = await getCollection("trips", ({ data }) => data.locale === locale);
+  const entries = await getCollection(
+    "trips",
+    ({ data }) => data.locale === locale,
+  );
   return entries.sort((a, b) => a.data.sortOrder - b.data.sortOrder);
+}
+
+export function getTripFilterOptions() {
+  return getTripFilterOptionsImpl();
 }
 
 export function getTripUrl(trip: TripEntry) {
@@ -73,7 +104,10 @@ export function getPreviewBadges(trip: TripEntry) {
   ];
 
   if (trip.data.playground !== "no") {
-    badges.push({ icon: "playground", label: playgroundLabels[trip.data.playground] });
+    badges.push({
+      icon: "playground",
+      label: playgroundLabels[trip.data.playground],
+    });
   }
 
   return badges.slice(0, 4);
@@ -92,17 +126,47 @@ export function toMarker(trip: TripEntry, current = false): TripMarker {
   };
 }
 
+export function toExplorerItem(trip: TripEntry): TripExplorerItem {
+  return {
+    id: trip.data.tripId,
+    title: trip.data.title,
+    excerpt: trip.data.excerpt,
+    url: getTripUrl(trip),
+    searchText: createTripSearchText(
+      trip.data.title,
+      trip.data.excerpt,
+      trip.data.addressLabel,
+      trip.data.query,
+    ),
+    stroller: trip.data.strollerAccess,
+    walk: trip.data.walkCategory,
+    parking: trip.data.parking,
+    difficulty: trip.data.difficulty,
+    refreshments: trip.data.refreshmentsAvailability,
+    swimming: trip.data.swimmingAvailability,
+    playground: trip.data.playground,
+    marker: toMarker(trip),
+  };
+}
+
 export function getFeaturedTrips(trips: TripEntry[], limit = 3) {
   const featured = trips.filter((trip) => trip.data.featured);
   return (featured.length ? featured : trips).slice(0, limit);
 }
 
-export function getNearbyTrips(trips: TripEntry[], currentTrip: TripEntry, radiusKm = 50) {
+export function getNearbyTrips(
+  trips: TripEntry[],
+  currentTrip: TripEntry,
+  radiusKm = 50,
+) {
   return trips
     .filter((trip) => trip.id !== currentTrip.id)
     .map((trip) => ({
       trip,
-      distanceKm: haversineDistanceKm(currentTrip.data.coordinates, trip.data.coordinates),
+      distanceKm: haversineDistanceKm(
+        currentTrip.data.coordinates,
+        trip.data.coordinates,
+      ),
     }))
     .filter(({ distanceKm }) => distanceKm <= radiusKm)
     .sort((a, b) => a.distanceKm - b.distanceKm);

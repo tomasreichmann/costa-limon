@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 0.6
 walkNote: "cca 300–600 m"
+walkCategory: "short"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ne"
+refreshmentsAvailability: "no"
 swimming: "za dobrých podmínek ano, dokonce i šnorchlování"
+swimmingAvailability: "limited"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Cabo_Roig_coast_02.jpeg/1920px-Cabo_Roig_coast_02.jpeg"
 gallery: []

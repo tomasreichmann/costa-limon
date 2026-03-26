@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "partial"
 walkKm: 2
 walkNote: "cca 1–2 km po centru, výstup na hrad mírně náročný"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "moderate"
 refreshments: "ano (kavárny, restaurace a cukrárny v centru)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "/images/trips/caravaca-de-la-cruz.jpg"
 gallery: []

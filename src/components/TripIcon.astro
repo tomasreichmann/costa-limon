@@ -1,0 +1,12 @@
+---
+import { getTripIconSvg, type TripFactIcon } from "../lib/trip-icons";
+
+interface Props {
+  icon: TripFactIcon;
+  class?: string;
+}
+
+const { icon, class: className = "trip-badge__icon" } = Astro.props;
+---
+
+<Fragment set:html={getTripIconSvg(icon, className)} />

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km po městě, výstup na hrad 2km do kopce"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (restaurace, kavárny a cukrárny v centru)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Castle_of_X%C3%A0tiva_-_Spain%2C_Valencia_-_panoramio.jpg"
 gallery: []

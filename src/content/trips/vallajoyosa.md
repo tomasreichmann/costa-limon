@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m v centru, možnost delších procházek podél pláže"
+walkCategory: "short"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (restaurace a kavárny po celé promenádě)"
+refreshmentsAvailability: "yes"
 swimming: "ano (pláže s jemným pískem, mělké pro děti)"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Playa_Centro%2C_Villajoyosa%2C_Espa%C3%B1a%2C_2014-07-03%2C_DD_27.JPG/1920px-Playa_Centro%2C_Villajoyosa%2C_Espa%C3%B1a%2C_2014-07-03%2C_DD_27.JPG"
 gallery: []

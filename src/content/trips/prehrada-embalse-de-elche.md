@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "no"
 walkKm: 1.5
 walkNote: "cca 1500 m tam a zpět"
+walkCategory: "medium"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ne (doporučeno vzít vlastní)"
+refreshmentsAvailability: "no"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Pantano_de_Elche.jpg"
 gallery: []

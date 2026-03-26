@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m podél pobřeží"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano, sezonní bar na pláži"
+refreshmentsAvailability: "limited"
 swimming: "ano, pozvolný vstup do vody"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/%C2%AE_S.D._ORIHUELA_CABO_ROIG_COSTA_PLAYA_PUNTA_PRIMA_-_panoramio.jpg/1920px-%C2%AE_S.D._ORIHUELA_CABO_ROIG_COSTA_PLAYA_PUNTA_PRIMA_-_panoramio.jpg"
 gallery: []

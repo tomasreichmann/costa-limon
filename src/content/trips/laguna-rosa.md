@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "partial"
 walkKm: 0.3
 walkNote: "cca 300m"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ne"
+refreshmentsAvailability: "no"
 swimming: "zatím ne"
+swimmingAvailability: "no"
 playground: "no"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Laguna_de_Torrevieja_-_Torrevieja%2C_Spain_2024-02-04_%2802%29.jpg/1920px-Laguna_de_Torrevieja_-_Torrevieja%2C_Spain_2024-02-04_%2802%29.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: null
 walkNote: "-"
+walkCategory: "flex"
 parking: "paid"
 difficulty: "moderate"
 refreshments: "ano (stánky a kavárny v parku nebo okolí)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Parque_Gulliver_2007_-_puroticorico.jpg"
 gallery: []

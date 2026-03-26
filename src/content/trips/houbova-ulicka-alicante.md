@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 0.5
 walkNote: "cca 300–500 m"
+walkCategory: "short"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (kavárny, cukrárny a restaurace přímo v ulici)"
+refreshmentsAvailability: "yes"
 swimming: "ne (městská pláž 700m daleko)"
+swimmingAvailability: "limited"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/4/47/Calle_de_las_Setas%2C_Alicante.jpg"
 gallery: []

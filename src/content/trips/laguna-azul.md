@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 0.5
 walkNote: "cca 500 m, možnost delších okruhů"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ne"
+refreshmentsAvailability: "no"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Parque_Natural_de_las_Lagunas_de_La_Mata_y_Torrevieja_-_Torrevieja%2C_Spain_2024-02-04_%2801%29.jpg/1920px-Parque_Natural_de_las_Lagunas_de_La_Mata_y_Torrevieja_-_Torrevieja%2C_Spain_2024-02-04_%2801%29.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "partial"
 walkKm: 0.15
 walkNote: "cca 150m"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano (restaurace, kavárny a stánky u pláže)"
+refreshmentsAvailability: "yes"
 swimming: "ano (jemný písek a mělká voda vhodná pro děti)"
+swimmingAvailability: "yes"
 playground: "limited"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Orihuela%2C_cala_Bosque_-_panoramio.jpg/1920px-Orihuela%2C_cala_Bosque_-_panoramio.jpg"
 gallery: []

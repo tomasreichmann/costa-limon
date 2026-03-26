@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m, možnost delších okruhů"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano, koisek uvnitř Palmerie"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Elche_el_palmeral.JPG"
 gallery: []

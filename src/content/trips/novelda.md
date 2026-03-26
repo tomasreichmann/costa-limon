@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1.5
 walkNote: "cca 1–1,5 km, možnost kratších i delších tras"
+walkCategory: "medium"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ano (kavárny a restaurace ve městě)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Novelda%2C_Alicante%2C_Spain_-_panoramio.jpg/1920px-Novelda%2C_Alicante%2C_Spain_-_panoramio.jpg"
 gallery: []

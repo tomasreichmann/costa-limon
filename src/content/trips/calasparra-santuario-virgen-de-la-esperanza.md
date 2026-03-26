@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 0,5–1 km v okolí svatyně"
+walkCategory: "short"
 parking: "free"
 difficulty: "easy"
 refreshments: "ano, restaurace v areálu"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "/images/trips/calasparra-santuario-virgen-de-la-esperanza.jpg"
 gallery: []

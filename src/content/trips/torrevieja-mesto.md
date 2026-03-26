@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m, možnost delších okruhů po městě"
+walkCategory: "short"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (restaurace, kavárny a zmrzlinárny)"
+refreshmentsAvailability: "yes"
 swimming: "ano (městské pláže)"
+swimmingAvailability: "yes"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Torrevieja_-_Paseo_Juan_Aparicio_03.jpg/1920px-Torrevieja_-_Paseo_Juan_Aparicio_03.jpg"
 gallery: []

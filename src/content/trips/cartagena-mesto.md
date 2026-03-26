@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km, možnost delších okruhů"
+walkCategory: "medium"
 parking: "paid"
 difficulty: "moderate"
 refreshments: "ano (kavárny a restaurace po celé trase)"
+refreshmentsAvailability: "yes"
 swimming: "ne (možnost koupání u pláže vzdálené cca 10–15 minut autem)"
+swimmingAvailability: "limited"
 playground: "yes"
 heroImage: "/images/trips/cartagena-mesto.jpg"
 gallery: []

@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 2
 walkNote: "cca 1–2 km po ostrově, možnost i delších tras v přírodě"
+walkCategory: "medium"
 parking: "free"
 difficulty: "moderate"
 refreshments: "ano (restaurace a kavárny na ostrově)"
+refreshmentsAvailability: "yes"
 swimming: "ano (pláže a malé zátoky s mělkou vodou)"
+swimmingAvailability: "yes"
 playground: "limited"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Tabarca_Island-Alicante_%28Spain%29_-_48502230586.jpg/1920px-Tabarca_Island-Alicante_%28Spain%29_-_48502230586.jpg"
 gallery: []

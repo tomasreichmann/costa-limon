@@ -1,0 +1,31 @@
+---
+import TripIcon from "./TripIcon.astro";
+import type { TripFactIcon } from "../lib/trip-icons";
+
+interface Props {
+  icon: TripFactIcon;
+  text: string;
+  title?: string;
+  ariaLabel?: string;
+  class?: string;
+  iconClass?: string;
+}
+
+const {
+  icon,
+  text,
+  title,
+  ariaLabel,
+  class: className = "",
+  iconClass = "trip-badge__icon",
+} = Astro.props;
+---
+
+<span
+  class:list={["trip-badge", className]}
+  title={title}
+  aria-label={ariaLabel ?? title ?? text}
+>
+  <TripIcon icon={icon} class={iconClass} />
+  <span>{text}</span>
+</span>

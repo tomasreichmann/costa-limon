@@ -13,10 +13,13 @@ coordinates:
 strollerAccess: "yes"
 walkKm: 1
 walkNote: "cca 500–1000 m v centru"
+walkCategory: "short"
 parking: "paid"
 difficulty: "easy"
 refreshments: "ano (kavárny a restaurace)"
+refreshmentsAvailability: "yes"
 swimming: "ne"
+swimmingAvailability: "no"
 playground: "yes"
 heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Ibi_%28Alicante%29.JPG/1920px-Ibi_%28Alicante%29.JPG"
 gallery: []

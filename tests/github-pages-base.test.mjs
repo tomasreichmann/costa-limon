@@ -32,7 +32,9 @@ function runCommand(command, args, env = {}) {
         return;
       }
 
-      rejectPromise(new Error(`Command failed with exit code ${code}\n${stderr}`));
+      rejectPromise(
+        new Error(`Command failed with exit code ${code}\n${stderr}`),
+      );
     });
   });
 }
@@ -55,14 +57,23 @@ test("project Pages build prefixes local routes and assets with the repo base", 
   const [indexPage, homePage, detailPage] = await Promise.all([
     readFile(resolve(outDir, "index.html"), "utf8"),
     readFile(resolve(outDir, "cs", "index.html"), "utf8"),
-    readFile(resolve(outDir, "cs", "vylet", "cartagena-mesto", "index.html"), "utf8"),
+    readFile(
+      resolve(outDir, "cs", "vylet", "cartagena-mesto", "index.html"),
+      "utf8",
+    ),
   ]);
 
   assert.match(indexPage, /url=\/costa-limon\/cs\//);
   assert.match(homePage, /href="\/costa-limon\/cs\/#mapa"/);
-  assert.match(homePage, /src="\/costa-limon\/images\/costa-limon-symbol\.png"/);
+  assert.match(
+    homePage,
+    /src="\/costa-limon\/images\/costa-limon-symbol\.png"/,
+  );
   assert.match(detailPage, /href="\/costa-limon\/cs\/#mapa"/);
-  assert.match(detailPage, /src="\/costa-limon\/images\/costa-limon-symbol\.png"/);
+  assert.match(
+    detailPage,
+    /src="\/costa-limon\/images\/costa-limon-symbol\.png"/,
+  );
   assert.match(detailPage, /&#34;url&#34;:&#34;\/costa-limon\/cs\/vylet\//);
   assert.doesNotMatch(homePage, /href="\/cs\/#mapa"/);
   assert.doesNotMatch(homePage, /src="\/images\/costa-limon-symbol\.png"/);
