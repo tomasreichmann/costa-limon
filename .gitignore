@@ -1,0 +1,16 @@
+node_modules
+dist
+.astro
+.DS_Store
+*.log
+npm-debug.log*
+yarn-*.log*
+pnpm-debug.log*
+coverage
+.env
+.env.*
+!.env.example
+.eslintcache
+*.tsbuildinfo
+.idea
+.vscode

@@ -1,0 +1,37 @@
+---
+import { withBase } from "../lib/urls";
+
+const logoSrc = withBase("/images/costa-limon-symbol.png");
+const mapHref = withBase("/cs/#mapa");
+const featuredHref = withBase("/cs/#doporucene");
+const aboutHref = withBase("/cs/#o-projektu");
+---
+
+<footer class="mt-24 border-t border-border/70 bg-white/55 py-12">
+  <div class="page-shell grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <div class="grid gap-4">
+      <div class="flex items-center gap-3">
+        <span class="grid h-12 w-12 shrink-0 place-items-center">
+          <img src={logoSrc} alt="" class="h-11 w-11 object-contain" />
+        </span>
+        <div>
+          <div class="font-headline text-xl font-medium text-text">Costa Limón</div>
+          <p class="text-sm text-text-soft">
+            Praktické tipy na výlety po španělském pobřeží pro rodiny s malými dětmi.
+          </p>
+        </div>
+      </div>
+      <p class="max-w-2xl text-sm leading-7 text-text-soft">
+        V první verzi webu je obsah pouze česky. Architektura je ale připravená na angličtinu
+        a španělštinu, stejně jako na další reálné fotografie a přesnější praktické informace.
+      </p>
+    </div>
+
+    <div class="grid gap-3 text-sm text-text-soft">
+      <a href={mapHref}>Prozkoumat mapu</a>
+      <a href={featuredHref}>Doporučené výlety</a>
+      <a href={aboutHref}>Jak web vzniká</a>
+      <span>Vytvořeno pro Costa Limón MVP</span>
+    </div>
+  </div>
+</footer>

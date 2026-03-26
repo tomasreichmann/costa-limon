@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="cs"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#f7e0b5",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#380c00",
+              "secondary-fixed-dim": "#3adccc",
+              "on-background": "#251a01",
+              "outline": "#7b7861",
+              "on-primary-container": "#756f00",
+              "surface-bright": "#fff8f2",
+              "primary-fixed-dim": "#d5ca24",
+              "surface-container": "#ffecc9",
+              "tertiary-container": "#ffebe5",
+              "error": "#ba1a1a",
+              "on-secondary-container": "#006f66",
+              "on-primary-fixed-variant": "#4d4800",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#666000",
+              "on-tertiary-container": "#b74a1f",
+              "surface-dim": "#eed7ad",
+              "on-secondary-fixed": "#00201d",
+              "on-surface-variant": "#494734",
+              "on-secondary-fixed-variant": "#005049",
+              "on-primary-fixed": "#1e1c00",
+              "surface-container-low": "#fff2de",
+              "inverse-primary": "#d5ca24",
+              "primary": "#666000",
+              "inverse-surface": "#3c2f11",
+              "on-tertiary-fixed-variant": "#822800",
+              "primary-container": "#fff44f",
+              "on-surface": "#251a01",
+              "surface-container-high": "#fde5ba",
+              "secondary-fixed": "#61f9e9",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#ffefd4",
+              "on-tertiary": "#ffffff",
+              "secondary": "#006a62",
+              "secondary-container": "#5ef6e6",
+              "primary-fixed": "#f2e743",
+              "tertiary-fixed-dim": "#ffb59c",
+              "surface-variant": "#f7e0b5",
+              "tertiary": "#a43c12",
+              "surface": "#fff8f2",
+              "background": "#fff8f2",
+              "surface-container-lowest": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#ffdbcf",
+              "outline-variant": "#cbc7ad"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 20px 40px rgba(37, 26, 1, 0.06);
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fff8f2;
+            color: #251a01;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-md font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-wide docked full-width top-0 sticky z-50 shadow-[0_20px_40px_rgba(37,26,1,0.06)] no-border bg-stone-100/50 dark:bg-stone-800/50">
+<div class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+<div class="text-2xl font-bold text-yellow-900 dark:text-yellow-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="beach_access">beach_access</span>
+                Costa Limon
+            </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-yellow-900 dark:text-yellow-200 border-b-2 border-yellow-500 pb-1 hover:scale-105 transition-transform duration-300" href="#">Prozkoumat mapu</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-yellow-800 hover:scale-105 transition-transform duration-300" href="#">Výlety</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-yellow-800 hover:scale-105 transition-transform duration-300" href="#">O nás</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-yellow-700 dark:text-yellow-400 hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+                    CZ
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Editorial Header Section -->
+<section class="px-8 pt-12 max-w-7xl mx-auto">
+<div class="flex items-center gap-2 mb-6">
+<a class="flex items-center gap-2 text-primary font-medium hover:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span>
+                    Zpět na mapu
+                </a>
+</div>
+<div class="grid lg:grid-cols-2 gap-16 items-start">
+<div class="space-y-8">
+<h1 class="text-6xl font-extrabold tracking-tight text-on-surface leading-tight">Pohádková pláž El Portet</h1>
+<p class="text-xl text-on-surface-variant leading-relaxed font-body max-w-xl">
+                        Křišťálově čistá voda, jemný písek a klidná hladina připomínající bazén. El Portet v Moraiře je rájem pro rodiny, kde čas plyne tak nějak pomaleji.
+                    </p>
+<!-- Practical Icons Row -->
+<div class="flex flex-wrap gap-4 pt-4">
+<div class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-3 editorial-shadow">
+<span class="material-symbols-outlined text-primary" data-icon="stroller">stroller</span>
+<span class="text-sm font-semibold">kočárek</span>
+</div>
+<div class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-3 editorial-shadow">
+<span class="material-symbols-outlined text-primary" data-icon="local_parking">local_parking</span>
+<span class="text-sm font-semibold">parkování</span>
+</div>
+<div class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-3 editorial-shadow">
+<span class="material-symbols-outlined text-primary" data-icon="child_care">child_care</span>
+<span class="text-sm font-semibold">hřiště</span>
+</div>
+<div class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-3 editorial-shadow">
+<span class="material-symbols-outlined text-primary" data-icon="wb_sunny">wb_sunny</span>
+<span class="text-sm font-semibold">stín</span>
+</div>
+<div class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-3 editorial-shadow">
+<span class="material-symbols-outlined text-primary" data-icon="wc">wc</span>
+<span class="text-sm font-semibold">WC</span>
+</div>
+</div>
+</div>
+<!-- Hero Image Asymmetric Layout -->
+<div class="relative group">
+<div class="absolute -top-6 -left-6 w-full h-full bg-primary-container/20 rounded-xl -rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
+<img alt="Pláž El Portet" class="relative w-full aspect-[4/3] object-cover rounded-xl shadow-2xl" data-alt="Stunning turquoise bay of El Portet beach in Spain with luxury villas on the cliffs and calm crystal clear water at noon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEWR3vQfC-zo3MbGwtpdr3m6JMcG_M3DjIjiP9-_4j-Xjmg4_5EiPhMTbdUobgl5TUSBGgqFpK9V3rp8CseehsBcjneQwDRX5_0UBLRFrpT9mFxiBwKZYAI8fzz-3LKKrkNlU7Ivu6gnr0l9FdY_ouTWMAzp492Jk29eCvZQn7X4NPMk766WyNwmD2OGpJpel8tTjPupb3bDaICZMQ0x47UDAhh3nWbtjuf10o1beziQtagYmZeCHps9SpaRE24or5xvsuzKRZLgwz"/>
+<div class="absolute -bottom-10 -right-10 hidden xl:block w-48 h-48 rounded-full overflow-hidden border-8 border-surface editorial-shadow">
+<img alt="Detail rodiny" class="w-full h-full object-cover" data-alt="Happy young family with small children walking on a sandy beach with turquoise water in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIc7mQHHUbU40nhaQ7M9aF2pQ7uIwaMDz7mborTtaQ8dWpfcf1THnki490WQ2espAlWUNm-sSeRSDjfxDhOv47TrHBY9FifZQ4ynmOU9OAbnE0neGM_q234FGTj87Ow3AcmoFiyGNBO1GeDHyGxZEDyrdQr3zQ0u22GM3rzP7OO4mx01y0Bk8bqU7GevY-evwkXANVqazDFpHrxA3MSBbVvmK6uW3M4spMxLZ74ikg2Ge0c25qzO8hR2LUiECpyLF1FkxJiqvBnH0w"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<section class="px-8 py-24 max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-12 gap-20">
+<!-- Editorial Article -->
+<div class="lg:col-span-8 space-y-16">
+<div class="space-y-6">
+<h2 class="text-4xl font-bold text-tertiary">Proč tam vyrazit</h2>
+<div class="prose prose-lg text-on-surface-variant font-body leading-relaxed max-w-none">
+<p>Pláž El Portet je unikátní svým tvarem podkovy, který ji chrání před velkými vlnami a větrem. To z ní dělá ideální místo pro nejmenší plavce. Vstup do vody je velmi pozvolný, takže děti mohou bezpečně objevovat mořský svět.</p>
+<p>Pobřežní promenáda je lemována stylovými kavárnami, kde si můžete dát kávu nebo zmrzlinu, zatímco děti si hrají v písku jen pár metrů od vás.</p>
+</div>
+<img alt="Pohled na zátoku" class="w-full h-80 object-cover rounded-lg" data-alt="Scenic landscape of a Mediterranean bay with soft afternoon light hitting the golden sand and blue water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwfMu0vbdnI4DTo2QHZaZSAL2hu-RcBF5YkZKwTZClRDMolLL_7b4YKT6lAql2cOZhEk3OxmFwXC7unziFapQmA1gxscvHpiyp3dKs29PQM7UqV4QVERiS8gVvnlpJ5Jrnltsujkrg7yIUKymoUjIaypMUB2v8E98zYfXK7RIxvqIaC0WqR5Gefc23fKjhnWQfvk9XIXGJDTfLz-33obHpP0sXm2_sYyNKlfE_TIkG7iddrj6IbU5G95-bFFAIrVMvqA1y7y2j2ENT"/>
+</div>
+<div class="grid md:grid-cols-2 gap-12 bg-surface-container-low p-12 rounded-xl border-l-8 border-primary-container">
+<div class="space-y-4">
+<h3 class="text-2xl font-bold">Kde zaparkovat</h3>
+<p class="text-on-surface-variant leading-relaxed">Přímo u pláže je několik placených parkovišť. V hlavní sezóně doporučujeme přijet před 10. hodinou ranní, parkoviště se rychle plní. Pokud nenajdete místo dole, zkuste uličky výše v kopci, odkud vedou schody přímo k moři.</p>
+</div>
+<div class="space-y-4">
+<h3 class="text-2xl font-bold">Co s dětmi</h3>
+<p class="text-on-surface-variant leading-relaxed">Kromě stavění hradů z písku je tu skvělé dětské hřiště ve stínu borovic jen 5 minut chůze od pláže. Pro starší děti je tu možnost půjčení paddleboardu nebo kajaku k prozkoumání okolních skalisek.</p>
+</div>
+</div>
+<div class="space-y-6">
+<h2 class="text-4xl font-bold text-tertiary">Naše tipy</h2>
+<ul class="space-y-4">
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-container bg-primary px-1 rounded-full text-sm mt-1" data-icon="check" data-weight="fill">check</span>
+<span>Navštivte kavárnu <strong>El Portet Cafe</strong> pro nejlepší výhled na západ slunce.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-container bg-primary px-1 rounded-full text-sm mt-1" data-icon="check" data-weight="fill">check</span>
+<span>Vezměte si boty do vody, u skalisek po stranách jsou k vidění krásné rybičky.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-container bg-primary px-1 rounded-full text-sm mt-1" data-icon="check" data-weight="fill">check</span>
+<span>Kousek od pláže začíná stezka na vyhlídku Torre del Cap d'Or.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Sidebar / Map Widget -->
+<aside class="lg:col-span-4 space-y-8">
+<div class="bg-surface-container-highest p-8 rounded-xl space-y-6 editorial-shadow sticky top-32">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-bold">Poloha a okolí</h3>
+<span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary-container px-3 py-1 rounded-full">50km radius</span>
+</div>
+<!-- Map Placeholder -->
+<div class="w-full aspect-square bg-stone-200 rounded-lg overflow-hidden relative group cursor-pointer">
+<img alt="Mapa Moraira" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700" data-alt="Abstract aerial map of Mediterranean coastline with soft watercolor blue and beige tones" data-location="Moraira, Spain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQgRkCN_qIV3Br66c6uVdZNAsut33Ij6u3xzSH7S5m_2BEiZGbiqWc6aq0VMoLkK2w6Ke9JkPvgsAS_1xXUjb6bkrayPFlhqf1eGhqeGT8sdYya-QTHWeejZ2ZOlVrxz4Pkw6TJwCWtw8kyKDNuUH5jRBfw0824t20V_5_Ke8GBGPQSHFcK7YBY3DXMnzigPV0SKs9tvSLFxyhKg-CBwDD3uZC-66OAMCumj-1UD4F0b8ioAiB3ZoUxeZbBQDHMUSG-qTYxSZry0EH"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+<span class="material-symbols-outlined" data-icon="location_on" data-weight="fill">location_on</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg text-sm font-medium">
+                                Klikněte pro otevření interaktivní mapy
+                            </div>
+</div>
+<div class="space-y-4">
+<p class="text-sm font-bold text-on-surface-variant uppercase tracking-widest">Nejbližší výlety</p>
+<div class="space-y-3">
+<a class="flex items-center gap-4 group" href="#">
+<div class="w-12 h-12 rounded-lg bg-surface overflow-hidden flex-shrink-0">
+<img alt="Altea" class="w-full h-full object-cover" data-alt="Blue dome of a church in the white town of Altea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI1l7HKSHJ6r9jf7DZ21kF6BO9Hslp2nFEQuS2niLmSWVX1Sjkz9k7G9DingCTc1y1Ji2Gn6ltmdr_Di430-LGU_JDkCMjIcSI8Djl8O4sj3wqWO9xo2f5byKIVh4Tiu0ak0ZGZJ6PPek6PNQ0N1SxlzrGzkxDUoU5jWhNJHn5m_12jJCBWnws_8Vz5HVR6YGJwrVcwna99ZBhFoSceNrhzubeNJATMLBMrrViGHSujZoumGh3Rgz8QbtBnv27OGxxbRIU2e8FHv-w"/>
+</div>
+<div>
+<p class="font-bold group-hover:text-primary transition-colors">Modré kopule Altea</p>
+<p class="text-xs text-on-surface-variant">12 km • Historické město</p>
+</div>
+</a>
+<a class="flex items-center gap-4 group" href="#">
+<div class="w-12 h-12 rounded-lg bg-surface overflow-hidden flex-shrink-0">
+<img alt="Javea" class="w-full h-full object-cover" data-alt="Rocky coastline of Javea with clear water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIxnuOvt9HHPXGhr9q2sGqp4iNoDiIQaP5b01TAh5XM5Mp5OL9B798YhpMmgPfM-r6S68GWvLgE2Snf3G0-htR5RRuai8959RZaZL_3EGa3ZIcKdmz4AvQIPW_q3Y9GCnrW6fM1g37VYrhbXjJEORjRS43Wtt3UgJyNlWujZoZGmWqkNW6pv9OLSh4ziQZKlx5ev2FN3lo59HlxyHBGKHmdbd_vZdQPuWsuhGpEESvgnzmnAcD97XiSl-R8RDC6DQKcrlxbY89y_Po"/>
+</div>
+<div>
+<p class="font-bold group-hover:text-primary transition-colors">Zátoka Granadella</p>
+<p class="text-xs text-on-surface-variant">8 km • Koupání</p>
+</div>
+</a>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold hover:scale-[1.02] transition-all flex items-center justify-center gap-2 shadow-lg">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+                            Zobrazit vše na mapě
+                        </button>
+</div>
+</aside>
+</div>
+</section>
+<!-- Related Trips Section -->
+<section class="bg-surface-container-low py-24">
+<div class="px-8 max-w-7xl mx-auto space-y-12">
+<div class="flex justify-between items-end">
+<div class="space-y-4">
+<h2 class="text-4xl font-extrabold text-on-surface">Výlety v okolí</h2>
+<p class="text-on-surface-variant text-lg max-w-xl">Pokračujte v objevování. Costa Blanca má stovky kouzelných míst pro vaši rodinu.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 font-bold text-primary group">
+                        Zobrazit všechny
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Trip Card 1 -->
+<div class="group bg-surface rounded-xl overflow-hidden editorial-shadow hover:-translate-y-2 transition-all duration-300">
+<div class="relative aspect-[3/2] overflow-hidden">
+<img alt="Calpe" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Massive rock formation Peñón de Ifach in Calpe at sunrise with pink sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjGCJeduLw1KYZcm3R7kGtEJCkH2CAIdZLG5o6sLm9RcPBBwZH711cnLGb9HYAO14ckSagicSu7z4NsXrUrGLbLWt1eRnIqY9NFIc9P4sR1MFWvQ9RfQFKpqVBt86g8dcOB7zKf9uxGKzs8aybpBlgYzkBmqTB5w818Im3xHhvjdxG7xIWkMd4BYGaqaCIBkY4VTfL8mEvVL1osfVE_EUfg2QKbRSddtc2vAFhhCbUcJMBmVReBDQxsEtBIzEO9T-juxoK_q6BEABV"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-xs font-bold -rotate-3 inline-block">Pro zdatnější</span>
+</div>
+</div>
+<div class="p-6 space-y-3">
+<h3 class="text-xl font-bold">Výšlap na Ifach v Calpe</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Výzva pro starší děti s dechberoucím výhledem na celé pobřeží a plameňáky pod skálou.</p>
+<div class="flex items-center gap-4 text-xs font-bold text-primary pt-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 3h</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="distance">distance</span> 15 km</span>
+</div>
+</div>
+</div>
+<!-- Trip Card 2 -->
+<div class="group bg-surface rounded-xl overflow-hidden editorial-shadow hover:-translate-y-2 transition-all duration-300">
+<div class="relative aspect-[3/2] overflow-hidden">
+<img alt="Altea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Whitewashed narrow streets of old town Altea with vibrant bougainvillea flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIug9CVfefgdf8FED52d0jrDEcxG9WfrnMzTaoguRNehn70A2zDsIfA0um1WiCR9VcX12hjfip1xk3UayuDU1GVESFZWrKAIzNF8MmZbtHe0ZR_0gEmy0atpkEkYMKQOLnVdUiJl9FplQD0vuYYIlu1ehC2UVuYRl5bBhaHQJ5JcWobyd-ib6gfQChLLRYqQqUsgodAtqu6_ekD60uBo1gKIsjmzHAOkodvPTLMgzdzDkMH_cUCtV7EGEYvN5RujhMi_lU3IMnL3iC"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-xs font-bold rotate-2 inline-block">Křivolaké uličky</span>
+</div>
+</div>
+<div class="p-6 space-y-3">
+<h3 class="text-xl font-bold">Bílá perla Altea</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Procházka historickým centrem s modrými kopulemi a nejlepší zmrzlinou v kraji.</p>
+<div class="flex items-center gap-4 text-xs font-bold text-primary pt-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 2h</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="distance">distance</span> 12 km</span>
+</div>
+</div>
+</div>
+<!-- Trip Card 3 -->
+<div class="group bg-surface rounded-xl overflow-hidden editorial-shadow hover:-translate-y-2 transition-all duration-300">
+<div class="relative aspect-[3/2] overflow-hidden">
+<img alt="Denia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Wide sandy beach in Denia with small waves and distant castle on a hill" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALT2or3U6_3oBVu3hLgNDgL-Ml4H_OjQYvHiZYmr65KdxRWYryp8gOJDjzTajjRcE-INaFmhU4U6PlmvZeJTxNmmoyruzeuIaPBdkOQM1Vr03YZD8tp7gXbKrro6MHQqCXEsCz8vnFZb2d91bxUI4Dg0-9tSFdGLek2nJQ6Hg9J1CkTQekY1OfczvmJyX-ewrlU-TYA0G7O1gohGZXloJ9GJBzya3Z4-Ap4kMpkP92LYU6tJ6t-8U6toMSMVUZEKzNDWLlFstjAi3U"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-xs font-bold -rotate-1 inline-block">Písek všude</span>
+</div>
+</div>
+<div class="p-6 space-y-3">
+<h3 class="text-xl font-bold">Nekonečné pláže Denia</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Kilometry jemného písku, kde děti mohou běhat a rodiče relaxovat u šumění vln.</p>
+<div class="flex items-center gap-4 text-xs font-bold text-primary pt-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> 4h</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="distance">distance</span> 24 km</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-stone-100 dark:bg-stone-950 full-width mt-20 tonal-shift-no-borders flat no-shadows">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-16 w-full font-['Plus_Jakarta_Sans'] text-stone-700 dark:text-stone-300">
+<div class="space-y-6">
+<div class="text-xl font-bold text-yellow-900">Costa Limon</div>
+<p class="text-sm leading-relaxed">Průvodce pro rodiny, které milují slunce, klid a společné zážitky na pobřeží Costa Blanca.</p>
+</div>
+<div class="space-y-6">
+<p class="font-bold text-yellow-900 dark:text-yellow-500">Rychlé odkazy</p>
+<div class="flex flex-col gap-3">
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Instagram</a>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Newsletter</a>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Kontakt</a>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Podmínky</a>
+</div>
+</div>
+<div class="space-y-6 flex flex-col items-start md:items-end">
+<p class="text-sm text-stone-500 italic">© 2024 Costa Limon. Pro rodiny s láskou.</p>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">share</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-100 flex justify-around py-4 z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="explore" data-weight="fill">explore</span>
+<span class="text-[10px] font-bold">Mapa</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-stone-400" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] font-bold">Výlety</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-stone-400" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-bold">Uloženo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-stone-400" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profil</span>
+</a>
+</nav>
+</body></html>

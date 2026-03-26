@@ -1,0 +1,119 @@
+{
+  "createTime": "2026-03-25T20:38:29.800059Z",
+  "designTheme": {
+    "bodyFont": "BE_VIETNAM_PRO",
+    "colorMode": "LIGHT",
+    "colorVariant": "FIDELITY",
+    "customColor": "#FFF44F",
+    "designMd": "# Design System Strategy: The Sun-Drenched Editorial\n\n## 1. Overview & Creative North Star\nThe Creative North Star for this design system is **\"The Mediterranean Veranda.\"** \n\nThis system moves away from the rigid, cold grids of traditional travel booking engines. Instead, it captures the feeling of a slow, sunny morning under a lemon grove. For parents of young children, travel is often stressful; our visual language must counter that with a sense of \"Organized Optimism.\" \n\nWe achieve a high-end editorial feel by breaking the \"template\" look through:\n*   **Intentional Asymmetry:** Overlapping image clusters and \"off-grid\" typography.\n*   **Organic Silhouettes:** Utilizing the `xl` (3rem) and `full` roundedness tokens to mimic nature rather than software.\n*   **Vast Negative Space:** Using the upper end of our spacing scale (`16` to `24`) to give the content room to breathe, suggesting luxury and calm.\n\n---\n\n## 2. Colors & Surface Philosophy\nThe palette is rooted in a warm, high-contrast but soft Mediterranean spectrum. We prioritize legibility for tired parents while maintaining a playful, \"vacation-ready\" spirit.\n\n### The \"No-Line\" Rule\n**Explicit Instruction:** Do not use 1px solid borders to define sections. Traditional borders create a \"boxed-in\" feeling that contradicts our \"Airy\" value. Boundaries must be defined solely through background color shifts.\n*   *Example:* Place a `surface-container-low` (#fff2de) section directly against a `surface` (#fff8f2) background to create a soft, sophisticated transition.\n\n### Surface Hierarchy & Nesting\nTreat the UI as a series of physical layers—like stacked sheets of fine, sun-bleached paper.\n*   **Level 0 (Base):** `surface` (#fff8f2) for the main page canvas.\n*   **Level 1 (Sections):** `surface-container-low` (#fff2de) for large content blocks.\n*   **Level 2 (Interactive):** `surface-container-highest` (#f7e0b5) for cards and prominent modules.\n\n### The Glass & Gradient Rule\nTo avoid a flat, \"cheap\" feel, use **Glassmorphism** for floating elements (like navigation bars or hovering price badges). Use `surface` colors at 80% opacity with a `backdrop-filter: blur(12px)`. \n\nFor main CTAs, apply a subtle linear gradient from `primary` (#666000) to `primary_container` (#fff44f) at a 135-degree angle to provide a \"golden hour\" glow.\n\n---\n\n## 3. Typography: The Friendly Authority\nWe pair a high-character display face with a highly legible sans-serif to balance \"Playful\" and \"Trustworthy.\"\n\n*   **Headlines (Plus Jakarta Sans):** The rounded terminals and wide apertures feel modern and welcoming. Use `display-lg` for hero sections to create a bold, editorial statement.\n*   **Body (Be Vietnam Pro):** Chosen for its exceptional legibility at small sizes—crucial for parents scanning details quickly on mobile devices.\n*   **Visual Hierarchy:** Use `headline-lg` in `tertiary` (#a43c12) to draw attention to key emotional hooks, while keeping body copy in `on_surface` (#251a01) for maximum accessibility.\n\n---\n\n## 4. Elevation & Depth\nWe reject traditional Material Design shadows in favor of **Tonal Layering.**\n\n*   **The Layering Principle:** Depth is achieved by \"stacking.\" A `surface-container-lowest` (#ffffff) card sitting on a `surface-container` (#ffecc9) section creates a natural, soft lift.\n*   **Ambient Shadows:** If a \"floating\" effect is required (e.g., a \"Book Now\" sticky button), use an extra-diffused shadow: `box-shadow: 0 20px 40px rgba(37, 26, 1, 0.06)`. The shadow color is a tint of our `on_surface` color, not a neutral grey.\n*   **The Ghost Border Fallback:** If a border is required for accessibility in forms, use the `outline_variant` token at 20% opacity. **Never use 100% opaque borders.**\n\n---\n\n## 5. Components\n\n### Buttons\n*   **Primary:** High-contrast `primary` (#666000) with `on_primary` text. Use `rounded-full` for a friendly, pebble-like feel.\n*   **Secondary:** `secondary_container` (#5ef6e6) background. This \"Ocean Turquoise\" signifies secondary actions like \"View Gallery.\"\n*   **Interaction:** On hover, apply a subtle scale-up (1.02x) and deepen the ambient shadow.\n\n### Cards & Lists\n*   **The Divider Ban:** Strictly forbid 1px divider lines. Separate list items using `spacing-4` (1.4rem) or alternating subtle background tints between `surface-container-low` and `surface-container-lowest`.\n*   **Imagery:** All images in cards must use `rounded-lg` (2rem) or `rounded-xl` (3rem) to maintain the organic, soft aesthetic.\n\n### Inputs & Search\n*   **Search Bars:** Should appear as large, pill-shaped (`rounded-full`) containers in `surface-container-lowest`. \n*   **Focus States:** Use a `secondary` (#006a62) 2px glow rather than a harsh black outline.\n\n### Signature Component: The \"Lemon Slice\" Chip\n*   Used for tags (e.g., \"Toddler Friendly,\" \"Beachfront\"). These use `primary_container` (#fff44f) with `on_primary_container` text, featuring a subtle 5-degree rotation for a playful, \"scrapbook\" feel.\n\n---\n\n## 6. Do’s and Don’ts\n\n### Do:\n*   **Use Organic Shapes:** Use CSS `clip-path` or SVG masks to create \"blob\" shapes for background decorations behind family photos.\n*   **Embrace White Space:** If a layout feels cluttered, double the padding using the `20` or `24` spacing tokens.\n*   **High-Contrast Text:** Ensure all `on_surface` text meets WCAG AA standards against our warm sand backgrounds.\n\n### Don't:\n*   **Don't use Purple/Blue \"SaaS\" Gradients:** These feel like software, not a vacation. Stick to the Mediterranean palette.\n*   **Don't use Square Corners:** Even \"standard\" buttons should have at least a `md` (1.5rem) radius.\n*   **Don't use Dark Mode:** This brand lives in the sun. A dark mode would break the \"Optimistic & Sunny\" value.\n*   **Don't use Generic Icons:** Use custom, soft-line illustrations (e.g., a hand-drawn lemon tree symbol) instead of standard Material or FontAwesome icons.",
+    "font": "PLUS_JAKARTA_SANS",
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "labelFont": "BE_VIETNAM_PRO",
+    "namedColors": {
+      "background": "#fff8f2",
+      "error": "#ba1a1a",
+      "error_container": "#ffdad6",
+      "inverse_on_surface": "#ffefd4",
+      "inverse_primary": "#d5ca24",
+      "inverse_surface": "#3c2f11",
+      "on_background": "#251a01",
+      "on_error": "#ffffff",
+      "on_error_container": "#93000a",
+      "on_primary": "#ffffff",
+      "on_primary_container": "#756f00",
+      "on_primary_fixed": "#1e1c00",
+      "on_primary_fixed_variant": "#4d4800",
+      "on_secondary": "#ffffff",
+      "on_secondary_container": "#006f66",
+      "on_secondary_fixed": "#00201d",
+      "on_secondary_fixed_variant": "#005049",
+      "on_surface": "#251a01",
+      "on_surface_variant": "#494734",
+      "on_tertiary": "#ffffff",
+      "on_tertiary_container": "#b74a1f",
+      "on_tertiary_fixed": "#380c00",
+      "on_tertiary_fixed_variant": "#822800",
+      "outline": "#7b7861",
+      "outline_variant": "#cbc7ad",
+      "primary": "#666000",
+      "primary_container": "#fff44f",
+      "primary_fixed": "#f2e743",
+      "primary_fixed_dim": "#d5ca24",
+      "secondary": "#006a62",
+      "secondary_container": "#5ef6e6",
+      "secondary_fixed": "#61f9e9",
+      "secondary_fixed_dim": "#3adccc",
+      "surface": "#fff8f2",
+      "surface_bright": "#fff8f2",
+      "surface_container": "#ffecc9",
+      "surface_container_high": "#fde5ba",
+      "surface_container_highest": "#f7e0b5",
+      "surface_container_low": "#fff2de",
+      "surface_container_lowest": "#ffffff",
+      "surface_dim": "#eed7ad",
+      "surface_tint": "#666000",
+      "surface_variant": "#f7e0b5",
+      "tertiary": "#a43c12",
+      "tertiary_container": "#ffebe5",
+      "tertiary_fixed": "#ffdbcf",
+      "tertiary_fixed_dim": "#ffb59c"
+    },
+    "overrideNeutralColor": "#F5DEB3",
+    "overridePrimaryColor": "#FFF44F",
+    "overrideSecondaryColor": "#40E0D0",
+    "overrideTertiaryColor": "#FF7F50",
+    "roundness": "ROUND_FULL",
+    "spacingScale": 3
+  },
+  "deviceType": "DESKTOP",
+  "metadata": {
+    "userRole": "OWNER"
+  },
+  "name": "projects/17806670706425313066",
+  "origin": "STITCH",
+  "projectType": "TEXT_TO_UI_PRO",
+  "screenInstances": [
+    {
+      "height": 884,
+      "id": "9192678a3da24576a23f3a5df22886b2",
+      "sourceScreen": "projects/17806670706425313066/screens/9192678a3da24576a23f3a5df22886b2",
+      "width": 390,
+      "x": 2368
+    },
+    {
+      "height": 540,
+      "id": "assets-84876e21ea714185aea4170e6259954b-1774471154339",
+      "sourceAsset": "assets/84876e21ea714185aea4170e6259954b",
+      "type": "DESIGN_SYSTEM_INSTANCE",
+      "width": 960
+    },
+    {
+      "height": 3094,
+      "id": "c9c7046be2944471a7cfe73639fd5a54",
+      "sourceScreen": "projects/17806670706425313066/screens/c9c7046be2944471a7cfe73639fd5a54",
+      "width": 1280,
+      "x": 2822
+    },
+    {
+      "height": 2517,
+      "id": "e0f42dd27d9a4d7490b3375ee5ecd951",
+      "sourceScreen": "projects/17806670706425313066/screens/e0f42dd27d9a4d7490b3375ee5ecd951",
+      "width": 390,
+      "x": 4166
+    },
+    {
+      "height": 2518,
+      "id": "f09c686364344af98408aec3f459947e",
+      "sourceScreen": "projects/17806670706425313066/screens/f09c686364344af98408aec3f459947e",
+      "width": 1280,
+      "x": 1024
+    }
+  ],
+  "thumbnailScreenshot": {
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/ADBb0uj1BbSQDCgI59nFqMzDsFnB6uADN63mIBJO5VBSqmn5SqdSn71GayPBeK8oHh-uDhvAHl0rDY2gWb4ORwEv5hMGfxrB7QTHowrFzVBV_0deGht60jESi-PDEeha0peO9_MlyAPe2McMahRhhEWAxBJoy0ABFlIQrHy4JJWyNnQg3ickv2YDc3cJfKMT5R58fvgye3KJ0VZmNZJ1hJvS69_kP2hmZ_1JXG-zhpVdbMZXbcm36svWXk8UZx0",
+    "name": "projects/17806670706425313066/files/b053213ffe0144d89569a77bb432a08a"
+  },
+  "title": "Domovská stránka (Mobil)",
+  "updateTime": "2026-03-25T20:41:00.379553Z",
+  "visibility": "PRIVATE"
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="cs"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .lemon-slice-chip {
+            transform: rotate(-2deg);
+        }
+        .editorial-shadow {
+            box-shadow: 0 20px 40px rgba(37, 26, 1, 0.06);
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fff8f2;
+            color: #251a01;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#f7e0b5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#380c00",
+                        "secondary-fixed-dim": "#3adccc",
+                        "on-background": "#251a01",
+                        "outline": "#7b7861",
+                        "on-primary-container": "#756f00",
+                        "surface-bright": "#fff8f2",
+                        "primary-fixed-dim": "#d5ca24",
+                        "surface-container": "#ffecc9",
+                        "tertiary-container": "#ffebe5",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#006f66",
+                        "on-primary-fixed-variant": "#4d4800",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#666000",
+                        "on-tertiary-container": "#b74a1f",
+                        "surface-dim": "#eed7ad",
+                        "on-secondary-fixed": "#00201d",
+                        "on-surface-variant": "#494734",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-primary-fixed": "#1e1c00",
+                        "surface-container-low": "#fff2de",
+                        "inverse-primary": "#d5ca24",
+                        "primary": "#666000",
+                        "inverse-surface": "#3c2f11",
+                        "on-tertiary-fixed-variant": "#822800",
+                        "primary-container": "#fff44f",
+                        "on-surface": "#251a01",
+                        "surface-container-high": "#fde5ba",
+                        "secondary-fixed": "#61f9e9",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ffefd4",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006a62",
+                        "secondary-container": "#5ef6e6",
+                        "primary-fixed": "#f2e743",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "surface-variant": "#f7e0b5",
+                        "tertiary": "#a43c12",
+                        "surface": "#fff8f2",
+                        "background": "#fff8f2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbcf",
+                        "outline-variant": "#cbc7ad"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Be Vietnam Pro"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<nav class="bg-white/80 backdrop-blur-md text-yellow-700 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-wide docked full-width top-0 sticky z-50 no-border bg-stone-100/50 shadow-[0_20px_40px_rgba(37,26,1,0.06)] flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+<div class="text-2xl font-bold text-yellow-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="beach_access">beach_access</span>
+            Costa Limon
+        </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-yellow-900 border-b-2 border-yellow-500 pb-1" href="#">Prozkoumat mapu</a>
+<a class="text-stone-600 hover:text-yellow-800 transition-transform duration-300 hover:scale-105" href="#">Výlety</a>
+<a class="text-stone-600 hover:text-yellow-800 transition-transform duration-300 hover:scale-105" href="#">O nás</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 text-yellow-900 font-bold hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+                CZ
+            </button>
+</div>
+</nav>
+<main>
+<section class="relative h-[870px] w-full overflow-hidden bg-surface-container">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover opacity-60 grayscale-[20%]" data-alt="stylized illustrated map of Costa Blanca Spain with soft pastel colors coastal towns and Mediterranean sea markers" data-location="Costa Blanca" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBITicdIpkkw8rPsfXmttfDy1VmLWJ5Pb33TyjIvdmOnXzA5sxBJ6NSAyU9-LKAu92UeOKRhBJeNVXrmegm-48D8zRDP74jnd_I7pg5_-jicalE1PTYmOr--bUVP6d0Ld2nhgHKgXGtaLQYzy2H-z4WNoS4lkwrwIAvL5ltPHagWilHwk7j4gVwthn2hshWmavNulKJex69qqjAwCrRRQGD8UjsjALFuPcRtMCQ9-PwfOR1jq2TAlEKM0GLC4lBg7j4gXieopMiDrfv"/>
+</div>
+<div class="absolute top-[40%] left-[60%] z-20 group">
+<div class="w-8 h-8 bg-primary rounded-full border-4 border-white shadow-lg cursor-pointer flex items-center justify-center text-white scale-110">
+<span class="material-symbols-outlined text-[16px]" data-icon="child_care">child_care</span>
+</div>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-72 bg-white rounded-xl shadow-2xl opacity-100 transition-all duration-300 z-30 overflow-hidden">
+<img class="w-full h-32 object-cover" data-alt="beautiful turquoise water bay at El Portet beach in Moraira Spain with golden sand and white houses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlg9snGycXc7EbcSEM1on505O6Qwic53NXvsme9fMqlQ82kDdse-I1Kfu_AZaehBnlLExl9p-1NOKgaJkFHd2-c-oH2ECcfL4Dp5uuiGCGXHyGdzJQYbhco4XiG8Mts0lsNvBXMCBBWfpzDAFMARIZieXBiGXHvvNGxp9ydt1TU0cj2Rkoxg7L0-tJ0JK2rRLbUf5y5fQQ1u2246CxHA7YfxhbglM-9U9i5yd9Sp4Bzbkb_VGs0350V71Bk0c9npqbAtXaenJlKFD0"/>
+<div class="p-5">
+<h3 class="font-headline font-bold text-lg text-on-surface">Pohádková pláž El Portet</h3>
+<p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Klidná zátoka s mělkou vodou ideální pro batolata.</p>
+<div class="flex gap-2 mt-4">
+<div class="bg-primary-container p-1.5 rounded-full" title="Kočárek">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="stroller">stroller</span>
+</div>
+<div class="bg-primary-container p-1.5 rounded-full" title="Hřiště">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="toys">toys</span>
+</div>
+<div class="bg-primary-container p-1.5 rounded-full" title="Stín">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="umbrella">umbrella</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-[25%] left-[35%] z-10">
+<div class="w-6 h-6 bg-secondary rounded-full border-2 border-white shadow-md cursor-pointer hover:scale-125 transition-transform"></div>
+</div>
+<div class="absolute top-[55%] left-[45%] z-10">
+<div class="w-6 h-6 bg-secondary rounded-full border-2 border-white shadow-md cursor-pointer hover:scale-125 transition-transform"></div>
+</div>
+<div class="absolute top-[70%] left-[58%] z-10">
+<div class="w-6 h-6 bg-secondary rounded-full border-2 border-white shadow-md cursor-pointer hover:scale-125 transition-transform"></div>
+</div>
+</div>
+<div class="absolute top-12 left-12 z-40 max-w-md">
+<div class="bg-white/90 backdrop-blur-xl p-10 rounded-xl editorial-shadow border border-white/20">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4 lemon-slice-chip">COSTA BLANCA</span>
+<h1 class="text-4xl md:text-5xl font-extrabold text-on-surface leading-tight mb-4">Malé nožky, velká dobrodružství</h1>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-8">
+                        Objevte nejlepší pláže, parky a zákoutí španělského pobřeží, kde si odpočinou děti i vy. Prověřeno rodiči dětí od 0 do 6 let.
+                    </p>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform flex items-center gap-3">
+                        Prozkoumat mapu
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-8 right-12 z-40">
+<div class="bg-white/80 backdrop-blur-md p-4 rounded-lg editorial-shadow flex items-center gap-6 border border-white/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="stroller">stroller</span>
+<span class="text-xs font-medium uppercase tracking-wider">kočárek</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="toys">toys</span>
+<span class="text-xs font-medium uppercase tracking-wider">hřiště</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="umbrella">umbrella</span>
+<span class="text-xs font-medium uppercase tracking-wider">stín</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="local_parking">local_parking</span>
+<span class="text-xs font-medium uppercase tracking-wider">parkování</span>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-8 max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface mb-2">Doporučené rodinné výlety</h2>
+<p class="text-on-surface-variant">Vybrali jsme pro vás místa, kde se kočárek nezasekne a děti se nebudou nudit.</p>
+</div>
+<a class="text-primary font-bold flex items-center gap-1 group" href="#">
+                    Zobrazit vše 
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="group cursor-pointer">
+<div class="relative h-96 overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="charming narrow street in Altea old town Spain with white houses and colorful flowers in pots on a sunny day" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkfl6cI3lcHUKC-b5p1H4K7juqOcPlmGZAa7VLKOtqMeYZlYs-pGidjDtRQ2VtXanFWA2qYPha3sbraUCiUcCeCTJhrAtW_CI_rXGBARCZvVCJWDkApHb1bWFDtTO7MnKLIJ1VqSCZYj6ONCN9WkNmcdaMhonepBL0Z_Z3f3LXL8TV-u0izL5kHI5XackYejjfj1EEv3L6IuQU3_S631QpKNnkBlcNmLumVJ74G_4ht6T8_4jfiSZNXAKlATvHjohx_whS9T4kfBMS"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-on-surface shadow-sm">KOČÁREK OK</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-on-surface group-hover:text-primary transition-colors">Bílé uličky Altea</h3>
+<p class="text-on-surface-variant mt-2 line-clamp-2">Pohodová procházka starým městem s výhledem na moře a spoustou míst na zmrzlinu.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-96 overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="wide sandy beach in Javea Spain with shallow turquoise water and children playing in the sand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGECxjPfQ7J_UwM01-EHdMED67dWnIJooVp-cafBVAo4fd1sO21BMeDHmcs7IJT43tP7G5kc3bjUU8cqx9vFmK6ygg-uT7KuEMGMuEzqHvtWrt-1TUnQusu8tKy68cXQACRke26h3qmh6l3zXq69dWiQr0Fc_oJBjyOXr18eKBpJO2PDojRRpj-PLwF2z1bf7xYxEOMkHbxmqmXaZigNv4g949Hka19m2YOKqzJ58Bh05rRceqn5M8ebtcfdHeH7-Jnv-YLEKGB2e-"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-on-surface shadow-sm">S PŘEBALOVÁKEM</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-on-surface group-hover:text-primary transition-colors">Pláž Arenal v Jávea</h3>
+<p class="text-on-surface-variant mt-2 line-clamp-2">Široká písčitá pláž s promenádou plnou restaurací a krytými hřišti přímo v písku.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-96 overflow-hidden rounded-xl mb-6">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="scenic wooden walkway through natural sand dunes at sunrise in Guardamar del Segura Spain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp9NAScwp6KgcwBE6PrNcwa5rWM_HcuUvo6yIrms9sCBYypw-XUJgjdN5DbB2YF2lBlA5aHDrSZtiUk4VsdwMXfkXGs3aa7YQKb6G-KCNKI1d1Tz7WksPK9Zffk9tQgkaGLVZn7Oe5ImmtJkEZnJCufpYkZKubn1Vq056MMlTz8A1WFVep9hMxWhAOeivHdxqq6wtxwgY8NhlvhuiV6q264TE3-BqTOL51-2YyE4_x6Uqxqlwb4VD_Hy3SFxPMfJNmldbs1OE00h8Y"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-on-surface shadow-sm">PŘÍRODA</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-on-surface group-hover:text-primary transition-colors">Duny Guardamar</h3>
+<p class="text-on-surface-variant mt-2 line-clamp-2">Dobrodružná cesta po dřevěných lávkách skrze borovicový háj až k divokému pobřeží.</p>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-20 px-8 text-center">
+<div class="max-w-2xl mx-auto">
+<span class="material-symbols-outlined text-6xl text-primary mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h2 class="text-4xl font-extrabold text-on-surface mb-6">Chcete tipy přímo do mailu?</h2>
+<p class="text-lg text-on-surface-variant mb-10">Každý měsíc posíláme jeden vyzkoušený itinerář pro rodiny, které nechtějí sedět doma.</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<input class="px-6 py-4 rounded-full border-none bg-white shadow-sm focus:ring-2 focus:ring-secondary w-full md:w-80" placeholder="Váš email" type="email"/>
+<button class="bg-secondary text-on-secondary px-10 py-4 rounded-full font-bold hover:scale-105 transition-transform">Odebírat</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-stone-950 text-stone-300 font-['Plus_Jakarta_Sans'] full-width mt-20 tonal-shift-no-borders flat no-shadows grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-16 w-full">
+<div>
+<div class="text-xl font-bold text-yellow-500 mb-6">Costa Limon</div>
+<p class="text-sm leading-relaxed max-w-xs">Průvodce španělským pobřežím pro ty nejmenší cestovatele a jejich odvážné rodiče.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold mb-2">Odkazy</span>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Instagram</a>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Newsletter</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold mb-2">Právní</span>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Kontakt</a>
+<a class="text-stone-500 hover:text-yellow-700 hover:underline transition-all" href="#">Podmínky</a>
+</div>
+</div>
+<div class="md:text-right">
+<div class="text-stone-500 mb-8">© 2024 Costa Limon. Pro rodiny s láskou.</div>
+<div class="flex md:justify-end gap-6">
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-yellow-500 transition-colors" data-icon="share">share</span>
+<span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-yellow-500 transition-colors" data-icon="mail">mail</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,97 @@
+---
+interface Props {
+  text: string;
+  icon?: "sun" | "spark" | "pin" | "map" | "route";
+  class?: string;
+}
+
+const { text, icon = "spark", class: className = "" } = Astro.props;
+---
+
+<span class:list={["pill-chip", className]}>
+  {icon === "sun" && (
+    <svg
+      class="pill-chip__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.75v2.5" />
+      <path d="M12 18.75v2.5" />
+      <path d="M21.25 12h-2.5" />
+      <path d="M5.25 12h-2.5" />
+      <path d="m18.54 5.46-1.77 1.77" />
+      <path d="m7.23 16.77-1.77 1.77" />
+      <path d="m18.54 18.54-1.77-1.77" />
+      <path d="M7.23 7.23 5.46 5.46" />
+    </svg>
+  )}
+  {icon === "spark" && (
+    <svg
+      class="pill-chip__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m12 2.5 1.9 5.4 5.6 1.9-5.6 1.9-1.9 5.4-1.9-5.4-5.6-1.9 5.6-1.9z" />
+      <path d="M18.5 16.5 19.3 19l2.5.8-2.5.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8z" />
+    </svg>
+  )}
+  {icon === "pin" && (
+    <svg
+      class="pill-chip__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 20s6-4.7 6-10a6 6 0 1 0-12 0c0 5.3 6 10 6 10Z" />
+      <circle cx="12" cy="10" r="2.4" />
+    </svg>
+  )}
+  {icon === "map" && (
+    <svg
+      class="pill-chip__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m3 6 6-2.5 6 2.5L21 3.5v14L15 20l-6-2.5L3 20Z" />
+      <path d="M9 3.5v14" />
+      <path d="M15 6v14" />
+    </svg>
+  )}
+  {icon === "route" && (
+    <svg
+      class="pill-chip__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="6" cy="6" r="2.25" />
+      <circle cx="18" cy="18" r="2.25" />
+      <path d="M8.25 6h3.25a3.5 3.5 0 0 1 0 7h-1a3.5 3.5 0 0 0 0 7h5.25" />
+    </svg>
+  )}
+  <span>{text}</span>
+</span>

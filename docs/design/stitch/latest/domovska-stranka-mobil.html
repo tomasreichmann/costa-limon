@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="cs"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Costa Limon | Pro rodiny s láskou</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #fff8f2;
+            color: #251a01;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .map-container {
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        /* Custom scrollbar for bottom sheet */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#f7e0b5",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#380c00",
+              "secondary-fixed-dim": "#3adccc",
+              "on-background": "#251a01",
+              "outline": "#7b7861",
+              "on-primary-container": "#756f00",
+              "surface-bright": "#fff8f2",
+              "primary-fixed-dim": "#d5ca24",
+              "surface-container": "#ffecc9",
+              "tertiary-container": "#ffebe5",
+              "error": "#ba1a1a",
+              "on-secondary-container": "#006f66",
+              "on-primary-fixed-variant": "#4d4800",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#666000",
+              "on-tertiary-container": "#b74a1f",
+              "surface-dim": "#eed7ad",
+              "on-secondary-fixed": "#00201d",
+              "on-surface-variant": "#494734",
+              "on-secondary-fixed-variant": "#005049",
+              "on-primary-fixed": "#1e1c00",
+              "surface-container-low": "#fff2de",
+              "inverse-primary": "#d5ca24",
+              "primary": "#666000",
+              "inverse-surface": "#3c2f11",
+              "on-tertiary-fixed-variant": "#822800",
+              "primary-container": "#fff44f",
+              "on-surface": "#251a01",
+              "surface-container-high": "#fde5ba",
+              "secondary-fixed": "#61f9e9",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-on-surface": "#ffefd4",
+              "on-tertiary": "#ffffff",
+              "secondary": "#006a62",
+              "secondary-container": "#5ef6e6",
+              "primary-fixed": "#f2e743",
+              "tertiary-fixed-dim": "#ffb59c",
+              "surface-variant": "#f7e0b5",
+              "tertiary": "#a43c12",
+              "surface": "#fff8f2",
+              "background": "#fff8f2",
+              "surface-container-lowest": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#ffdbcf",
+              "outline-variant": "#cbc7ad"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Be Vietnam Pro"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md shadow-[0_20px_40px_rgba(37,26,1,0.06)] px-6 py-4 flex justify-between items-center transition-all duration-300">
+<div class="flex items-center gap-2 text-2xl font-bold text-yellow-900 dark:text-yellow-100 font-headline">
+<span class="material-symbols-outlined text-primary" data-icon="lemon">sunny</span>
+<span>Costa Limon</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-wide text-stone-600 dark:text-stone-400 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-xl" data-icon="language">language</span>
+<span class="hidden xs:inline">CZ</span>
+</button>
+<button class="p-2 text-yellow-900 hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<!-- Interactive Map Canvas -->
+<main class="relative w-full h-screen overflow-hidden">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0">
+<img alt="Detailed map of Costa Blanca region showing Mediterranean coastline and coastal towns" class="w-full h-full object-cover grayscale-[0.2] sepia-[0.1]" data-location="Costa Blanca" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx1YUnfOl7WE5piS8xy6FXHzwyN-_jg9BIG_Uqwwqclq8zGCaZfhHA0sUJNk6fqjBBsdvpyqFm9aRCOZnnRFNYzGdu0TMRRU60NDzqV9ivGOafVJYPSIsemYPJzocbjgaJHgj269CD8LiXivt1rVHwSzUiMH74hKSJ92Hj2D8ejqsJZTg_Pe27wx88GIEVHhfVnPhjxTIXNrMphFnxdPpTbXeXf5ulCRGNgOeq_nnrtQKhel-8gcC0TrYzF1vCq3q0uosxCoSL-h18"/>
+<!-- Custom Pins -->
+<!-- Pin 1: Active El Portet -->
+<div class="absolute top-[55%] left-[45%] -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="relative flex flex-col items-center">
+<div class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center shadow-xl border-4 border-surface-container-lowest animate-bounce">
+<span class="material-symbols-outlined" data-icon="beach_access">beach_access</span>
+</div>
+<div class="mt-2 bg-surface-container-lowest px-3 py-1 rounded-full shadow-md text-xs font-bold border-2 border-primary-container">
+                        El Portet
+                    </div>
+</div>
+</div>
+<!-- Pin 2: Playground -->
+<div class="absolute top-[42%] left-[30%] -translate-x-1/2 -translate-y-1/2 opacity-80">
+<div class="bg-tertiary text-on-tertiary w-10 h-10 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+<span class="material-symbols-outlined" data-icon="toys">toys</span>
+</div>
+</div>
+<!-- Pin 3: Family Restaurant -->
+<div class="absolute top-[48%] left-[65%] -translate-x-1/2 -translate-y-1/2 opacity-80">
+<div class="bg-secondary text-on-secondary w-10 h-10 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+</div>
+</div>
+<!-- Floating Brand Introduction Card -->
+<div class="absolute top-24 left-6 right-6 z-20">
+<div class="bg-surface-container-low/90 backdrop-blur-lg p-5 rounded-xl shadow-[0_20px_40px_rgba(37,26,1,0.08)] border border-white/40">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3 rounded-lg rotate-[-3deg] shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container text-2xl" data-icon="family_restroom">family_restroom</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-yellow-900 leading-tight">Objevte Costa Blanca s dětmi</h2>
+<p class="text-sm text-stone-700 mt-1 leading-relaxed">Prověřená místa, kde se kočárek nebojí a děti se nenudí. Od rodin pro rodiny.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Sheet Preview -->
+<div class="absolute bottom-0 left-0 right-0 z-30 transition-transform duration-500 transform translate-y-0">
+<div class="bg-surface-container-lowest rounded-t-xl shadow-[0_-20px_60px_rgba(37,26,1,0.15)] overflow-hidden">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-3">
+<div class="w-12 h-1.5 bg-stone-200 rounded-full"></div>
+</div>
+<div class="px-6 pb-8 pt-2">
+<div class="flex gap-5">
+<!-- Preview Image with Organic Shape -->
+<div class="relative shrink-0 w-32 h-32 rounded-xl overflow-hidden shadow-md">
+<img alt="Crystal clear turquoise water at El Portet beach with families playing in the shallow waves" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC08UE1RCT9lMXsCFouIzAgspKlqEGT0z3k3KoDv1xMqPsvXfjv0tqujxH1o8lWZVRsJ1UvOGdigLQv4XSnE7w4kpll_McQWhnNo9qwdGO3JDeMuHpF-hyJRfPLoLifPCdM2jPvb7Yb9jM_fcKIU8Iro_bGIP9gDiWQHz3_OaOvnwJ3uwpHSgeWl_nVp4UT957ic4aH-HMBvO_MpmpwEuOM3RhJuu9a3TSkn6g7YIs3Uvx5DYO7D8ZRZAB5fgs85FUoYjQhmKR27sNa"/>
+<div class="absolute top-2 left-2 bg-primary-container text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm rotate-[-5deg]">TOP</div>
+</div>
+<!-- Content Info -->
+<div class="flex flex-col justify-between py-1">
+<div>
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-widest">Pláž &amp; Relax</span>
+<h3 class="text-xl font-bold text-on-surface mt-0.5">Pohádková pláž El Portet</h3>
+<p class="text-sm text-stone-600 mt-1 line-clamp-2 leading-relaxed">Mělká azurová zátoka chráněná před větrem. Ideální pro první krůčky v moři.</p>
+</div>
+<!-- Practical Icons (Lemon Chips) -->
+<div class="flex gap-2 mt-3 overflow-x-auto no-scrollbar pb-1">
+<div class="bg-primary-container/30 px-2 py-1 rounded-md flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="stroller">stroller</span>
+<span class="text-[10px] font-bold text-on-primary-container">Kočárek OK</span>
+</div>
+<div class="bg-secondary-container/30 px-2 py-1 rounded-md flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm text-on-secondary-container" data-icon="child_care">child_care</span>
+<span class="text-[10px] font-bold text-on-secondary-container">Mělká voda</span>
+</div>
+<div class="bg-surface-container-high px-2 py-1 rounded-md flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm text-yellow-800" data-icon="wc">wc</span>
+<span class="text-[10px] font-bold text-yellow-800">Toalety</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 bg-primary text-on-primary font-bold py-3.5 rounded-full shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span>Zobrazit detail výletu</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-on-surface p-3.5 rounded-full active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="directions">directions</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Shell Logic for Active States -->
+<!-- Active Destination: "Prozkoumat mapu" implied by current screen -->
+<nav class="md:hidden fixed bottom-6 left-6 right-6 z-50">
+<div class="bg-white/90 backdrop-blur-xl rounded-full px-6 py-3 flex justify-between items-center shadow-[0_20px_40px_rgba(37,26,1,0.12)] border border-white/50">
+<button class="flex flex-col items-center gap-1 text-yellow-900 border-b-2 border-yellow-500 pb-1">
+<span class="material-symbols-outlined text-2xl" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="text-[10px] font-bold">Mapa</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-2xl" data-icon="explore">explore</span>
+<span class="text-[10px] font-medium">Výlety</span>
+</button>
+<!-- Center Action Floating -->
+<div class="-mt-12">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-primary/30 border-4 border-white">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-2xl" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-medium">Uloženo</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-2xl" data-icon="info">info</span>
+<span class="text-[10px] font-medium">O nás</span>
+</button>
+</div>
+</nav>
+</body></html>

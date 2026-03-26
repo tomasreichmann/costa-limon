@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/urls";
+
+const czechHomeHref = withBase("/cs/");
+---
+
+<BaseLayout
+  title="Costa Limón"
+  description="Costa Limón: rodinné výlety po Costa Blanca pro malé nožky a velká dobrodružství."
+>
+  <meta http-equiv="refresh" content={`0;url=${czechHomeHref}`} />
+  <main class="page-shell py-24">
+    <div class="section-card grid gap-6 p-10">
+      <h1 class="font-headline text-4xl font-medium">Přesměrování na českou verzi</h1>
+      <p class="text-text-soft">
+        Pokud se stránka nepřesměruje automaticky, pokračujte na
+        <a href={czechHomeHref} class="font-semibold text-secondary">{czechHomeHref}</a>.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import PillChip from "../../components/PillChip.astro";
+import TripCard from "../../components/TripCard.astro";
+import TripsMap from "../../components/TripsMap.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getFeaturedTrips, getTrips, toMarker } from "../../lib/trips";
+import { toPublicAssetUrl } from "../../lib/urls";
+
+const trips = await getTrips("cs");
+const featuredTrips = getFeaturedTrips(trips, 3);
+const markers = trips.map((trip) => toMarker(trip));
+const heroImageSrc = toPublicAssetUrl(
+  featuredTrips[0]?.data.heroImage ?? "/images/placeholders/costa-limon-landscape.svg",
+);
+---
+
+<BaseLayout
+  title="Costa Limón | Výlety po Costa Blanca s malými dětmi"
+  description="Velká mapa rodinných výletů po Costa Blanca a okolí, s praktickými informacemi pro děti do 6 let."
+>
+  <Header currentPath={Astro.url.pathname} />
+
+  <main>
+    <section class="home-hero-bleed relative left-1/2 right-1/2 -mx-[50vw] w-screen overflow-hidden pb-6 sm:pb-8">
+      <div class="relative min-h-[34rem] sm:min-h-[38rem] lg:min-h-[42rem]">
+        <img
+          src={heroImageSrc}
+          alt=""
+          class="home-hero-photo absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-[linear-gradient(180deg,rgba(37,26,1,0.22),rgba(37,26,1,0.12)_20%,rgba(37,26,1,0.48)_100%)] sm:bg-[linear-gradient(90deg,rgba(37,26,1,0.86),rgba(37,26,1,0.7)_36%,rgba(37,26,1,0.28)_68%,rgba(37,26,1,0.1))]"
+        >
+        </div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,202,69,0.18),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(177,254,77,0.16),transparent_28%)]"
+        >
+        </div>
+
+        <div class="page-shell relative flex min-h-[34rem] items-end py-8 sm:min-h-[38rem] sm:py-10 lg:min-h-[42rem] lg:items-center">
+          <div class="grid max-w-3xl gap-8">
+            <PillChip
+              text="Costa Blanca pro rodiny"
+              icon="sun"
+              class="w-fit bg-secondary-soft text-secondary-ink"
+            />
+
+            <div class="grid gap-5">
+              <h1 class="max-w-3xl font-headline text-5xl font-medium leading-[1.02] text-white sm:text-6xl">
+                Malé nožky,
+                <span class="text-secondary-soft">velká dobrodružství</span>
+              </h1>
+              <p class="max-w-2xl text-lg leading-8 text-white/90">
+                Costa Limón sbírá výlety po španělském pobřeží a okolí, které dávají smysl s malými
+                dětmi. Rychle poznáte, jestli je místo sjízdné s kočárkem, jak dlouhá je chůze, kde
+                zaparkovat a co děti čeká na místě.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="#mapa" class="cta-button">Prozkoumat mapu</a>
+              <a href="#doporucene" class="secondary-cta">Doporučené výlety</a>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="glass-panel rounded-[var(--radius-card)] px-5 py-4">
+                <div class="section-label">Mapa</div>
+                <div class="mt-3 font-headline text-2xl font-medium">{trips.length} míst</div>
+                <p class="mt-2 text-sm leading-6 text-text-soft">Od pláží po města, parky i laguny.</p>
+              </div>
+              <div class="glass-panel rounded-[var(--radius-card)] px-5 py-4">
+                <div class="section-label">Prakticky</div>
+                <div class="mt-3 font-headline text-2xl font-medium">7 parametrů</div>
+                <p class="mt-2 text-sm leading-6 text-text-soft">Kočárek, chůze, hřiště, koupání a víc.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa" class="page-shell py-6">
+      <TripsMap
+        markers={markers}
+        title="Mapa rodinných výletů"
+        subtitle="Na desktopu se po najetí zobrazí rychlý náhled. Na mobilu se po klepnutí otevře karta výletu."
+      />
+    </section>
+
+    <section id="doporucene" class="page-shell py-20">
+      <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="section-label">Rychlý výběr</p>
+          <h2 class="mt-2 font-headline text-4xl font-medium text-text">Doporučené výlety pro start</h2>
+        </div>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-3">
+        {featuredTrips.map((trip, index) => (
+          <TripCard
+            trip={trip}
+            eyebrow={index === 0 ? "Start s mapou" : index === 1 ? "Snadný tip" : "Rodinné oblíbené"}
+            eyebrowIcon={index === 0 ? "map" : index === 1 ? "route" : "sun"}
+          />
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

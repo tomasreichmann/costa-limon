@@ -1,0 +1,42 @@
+---
+import type { TripMarker } from "../lib/trips";
+
+interface Props {
+  markers: TripMarker[];
+  title?: string;
+  subtitle?: string;
+  mode?: "home" | "detail";
+  heightClass?: string;
+}
+
+const {
+  markers,
+  title = "Mapa výletů",
+  subtitle = "Klikněte nebo najeďte na špendlík pro rychlý přehled.",
+  mode = "home",
+  heightClass = "h-[28rem] md:h-[40rem]",
+} = Astro.props;
+
+const mapId = `trip-map-${crypto.randomUUID()}`;
+const config = JSON.stringify({ markers, mode, title, subtitle });
+---
+
+<section class="section-card overflow-hidden">
+  <div class="flex flex-col gap-3 border-b border-border/60 px-6 py-5 md:flex-row md:items-end md:justify-between">
+    <div class="grid gap-2">
+      <h2 class="font-headline text-2xl font-medium text-text">{title}</h2>
+      <p class="max-w-2xl text-sm leading-6 text-text-soft">{subtitle}</p>
+    </div>
+  </div>
+
+  <div
+    id={mapId}
+    class:list={["w-full", heightClass]}
+    data-trip-map
+    data-map-config={config}
+  ></div>
+</section>
+
+<script>
+  import "../scripts/initTripMaps";
+</script>

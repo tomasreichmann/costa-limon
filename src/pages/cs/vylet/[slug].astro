@@ -1,0 +1,136 @@
+---
+import { render } from "astro:content";
+import Footer from "../../../components/Footer.astro";
+import Header from "../../../components/Header.astro";
+import PillChip from "../../../components/PillChip.astro";
+import TripCard from "../../../components/TripCard.astro";
+import TripFacts from "../../../components/TripFacts.astro";
+import TripsMap from "../../../components/TripsMap.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getMapUrl, getNearbyTrips, getTrips, toMarker, type TripEntry } from "../../../lib/trips";
+import { toPublicAssetUrl, withBase } from "../../../lib/urls";
+
+export async function getStaticPaths() {
+  const trips = await getTrips("cs");
+
+  return trips.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: TripEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const trips = await getTrips(entry.data.locale);
+const nearbyTrips = getNearbyTrips(trips, entry, 50).slice(0, 6);
+const nearbyMarkers = [toMarker(entry, true), ...nearbyTrips.map(({ trip }) => toMarker(trip))];
+const localeHomeMapHref = withBase(`/${entry.data.locale}/#mapa`);
+const heroImageSrc = toPublicAssetUrl(
+  entry.data.heroImage ?? "/images/placeholders/costa-limon-landscape.svg",
+);
+---
+
+<BaseLayout title={`${entry.data.title} | Costa Limón`} description={entry.data.excerpt}>
+  <Header currentPath={Astro.url.pathname} />
+
+  <main class="page-shell py-10">
+    <a href={localeHomeMapHref} class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-secondary">
+      <span aria-hidden="true">←</span>
+      Zpět na mapu
+    </a>
+
+    <section class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      <div class="grid gap-6">
+        <a href={getMapUrl(entry)} target="_blank" rel="noreferrer" class="w-fit">
+          <PillChip text={entry.data.addressLabel} icon="pin" class="w-fit bg-tertiary-soft text-tertiary-ink" />
+        </a>
+        <div class="grid gap-4">
+          <h1 class="font-headline text-5xl font-medium leading-tight text-text">
+            {entry.data.title}
+          </h1>
+          <p class="max-w-2xl text-lg leading-8 text-text-soft">{entry.data.excerpt}</p>
+        </div>
+
+        <TripFacts trip={entry} />
+      </div>
+
+      <div class="relative overflow-hidden rounded-[var(--radius-shell)] surface-band p-5 shadow-[var(--shadow-editorial)]">
+        <img
+          src={heroImageSrc}
+          alt=""
+          class="h-[28rem] w-full rounded-[var(--radius-card)] object-cover opacity-80"
+        />
+        <div class="absolute bottom-8 left-8 right-8 glass-panel rounded-[var(--radius-card)] p-5">
+          <div class="section-label text-primary">Praktický přehled</div>
+          <p class="mt-3 text-sm leading-7 text-text-soft">
+            Z tohohle detailu se má dát rychle rozhodnout, jestli je výlet vhodný na dnešní tempo,
+            dnešní kočárek a dnešní energii.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <article class="section-card p-7 md:p-10">
+        <div class="mb-8 border-b border-border/70 pb-6">
+          <h2 class="font-headline text-3xl font-medium text-text">Článek o výletu</h2>
+          <p class="mt-3 text-sm leading-7 text-text-soft">
+            Text je importovaný z draftu a připravený pro další redakční doplnění fotografií a
+            přesnějších tipů.
+          </p>
+        </div>
+
+        <div class="content-prose">
+          <Content />
+        </div>
+      </article>
+
+      <aside class="grid gap-8">
+        <TripsMap
+          markers={nearbyMarkers}
+          mode="detail"
+          heightClass="h-[24rem] md:h-[30rem]"
+          title="Poloha a okolní výlety"
+          subtitle="Aktuální výlet je zvýrazněný. Ostatní body leží v okruhu 50 km a dají se otevřít rovnou do detailu."
+        />
+
+        <div class="section-card p-7">
+          <h2 class="font-headline text-2xl font-medium text-text">Rychlé tipy</h2>
+          <ul class="mt-4 grid gap-3 text-sm leading-7 text-text-soft">
+            <li>Pokud je označený kočárek jako terénní, počítejte s hrubším povrchem.</li>
+            <li>Nearby mapa je stavěná pro spontánní rozhodnutí během dne.</li>
+            <li>Adresní údaje jsou v MVP pracovně sjednocené a můžeme je dál zpřesňovat.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mt-16">
+      <div class="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p class="section-label">V okolí</p>
+          <h2 class="mt-2 font-headline text-3xl font-medium text-text">Další výlety do 50 km</h2>
+        </div>
+        <a href={localeHomeMapHref} class="text-sm font-semibold text-secondary">Zpět na velkou mapu</a>
+      </div>
+
+      {nearbyTrips.length > 0 ? (
+        <div class="grid gap-8 lg:grid-cols-3">
+          {nearbyTrips.map(({ trip, distanceKm }) => (
+            <TripCard trip={trip} eyebrow={`${distanceKm.toFixed(0)} km`} eyebrowIcon="route" />
+          ))}
+        </div>
+      ) : (
+        <div class="section-card p-8 text-sm leading-7 text-text-soft">
+          Pro tenhle výlet zatím v pracovním datasetu nemáme další místo do 50 km.
+        </div>
+      )}
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

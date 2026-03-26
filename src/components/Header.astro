@@ -1,0 +1,41 @@
+---
+import { withBase } from "../lib/urls";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/cs/" } = Astro.props;
+const homeHref = withBase("/cs/");
+const logoSrc = withBase("/images/costa-limon-symbol.png");
+const mapHref = withBase("/cs/#mapa");
+const featuredHref = withBase("/cs/#doporucene");
+const isHome = currentPath.endsWith("/cs/") || currentPath.endsWith("/cs");
+---
+
+<header class="sticky top-0 z-40 border-b border-white/55 bg-white/75 backdrop-blur-xl">
+  <div class="page-shell flex items-center justify-between gap-6 py-4">
+    <a href={homeHref} class="flex items-center gap-3">
+      <span class="grid h-14 w-14 shrink-0 place-items-center -my-2">
+        <img src={logoSrc} alt="" class="h-14 w-14 object-contain" />
+      </span>
+      <div>
+        <div class="font-headline text-lg font-[600] text-text leading-tight">Costa Limón</div>
+        <div class="font-label text-sm leading-none text-secondary">
+          Malé nožky, velká dobrodružství
+        </div>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-6 text-sm font-semibold text-text-soft md:flex">
+      <a href={mapHref} class:list={[isHome && "text-text"]}>Mapa</a>
+      <a href={featuredHref}>Doporučené</a>
+    </nav>
+
+    <div class="flex items-center gap-2 rounded-full bg-surface-soft px-3 py-2 text-sm font-semibold text-text">
+      <span class="text-primary">CZ</span>
+      <span class="text-text-soft">EN</span>
+      <span class="text-text-soft">ES</span>
+    </div>
+  </div>
+</header>

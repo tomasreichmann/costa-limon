@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-background: #f8f6f2;
+  --color-surface: #f8f6f2;
+  --color-surface-strong: #ffffff;
+  --color-surface-soft: #f2f1ec;
+  --color-surface-muted: #e9e8e4;
+  --color-surface-deep: #deddd8;
+  --color-text: #2e2f2d;
+  --color-text-soft: #5b5c59;
+  --color-border: #aeadaa;
+  --color-primary: #3f6600;
+  --color-primary-soft: #b1fe4d;
+  --color-primary-ink: #2d4b00;
+  --color-secondary: #745700;
+  --color-secondary-soft: #ffca45;
+  --color-secondary-ink: #5b4400;
+  --color-tertiary: #625e00;
+  --color-tertiary-soft: #f9f05a;
+  --color-tertiary-ink: #5d5900;
+  --color-highlight: #a4ef3f;
+  --font-headline: "Atma", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-label: "Baloo 2", cursive;
+  --radius-card: 2rem;
+  --radius-shell: 3rem;
+  --shadow-editorial: 0 20px 40px rgba(46, 47, 45, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background:
+      radial-gradient(circle at top left, rgba(177, 254, 77, 0.35), transparent 28%),
+      radial-gradient(circle at top right, rgba(255, 202, 69, 0.22), transparent 30%),
+      var(--color-background);
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--color-text);
+    background: transparent;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-headline);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    background: rgba(248, 246, 242, 0.82);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-editorial);
+    border: 1px solid rgba(174, 173, 170, 0.2);
+  }
+
+  .section-card {
+    @apply rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-editorial)];
+  }
+
+  .section-label {
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-secondary);
+  }
+
+  .pill-chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm;
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .pill-chip__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
+  .trip-badge {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm;
+    background: color-mix(in srgb, var(--color-primary-soft) 55%, white 45%);
+    color: var(--color-primary-ink);
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .trip-badge__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
+  .trip-badge__label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  .cta-button {
+    @apply inline-flex items-center gap-3 rounded-full px-6 py-3 text-white transition-transform duration-200 hover:scale-[1.02];
+    background: linear-gradient(135deg, var(--color-primary-ink), var(--color-primary));
+    color: #f8f6f2;
+    box-shadow: 0 18px 36px rgba(45, 75, 0, 0.28);
+    font-family: var(--font-label);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .secondary-cta {
+    @apply inline-flex items-center gap-3 rounded-full px-6 py-3 transition-transform duration-200 hover:scale-[1.02];
+    background: linear-gradient(135deg, var(--color-secondary-ink), var(--color-secondary));
+    color: #fff7e7;
+    box-shadow: 0 18px 36px rgba(91, 68, 0, 0.24);
+    font-family: var(--font-label);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .surface-band {
+    background: linear-gradient(180deg, rgba(242, 241, 236, 0.92), rgba(233, 232, 228, 0.72));
+  }
+}
+
+.content-prose {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-text-soft);
+  line-height: 1.8;
+}
+
+.content-prose strong {
+  color: var(--color-text);
+}
+
+.content-prose a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.content-prose ul {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.trip-placeholder {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(177, 254, 77, 0.82), rgba(177, 254, 77, 0) 32%),
+    radial-gradient(circle at 80% 18%, rgba(255, 202, 69, 0.5), rgba(255, 202, 69, 0) 28%),
+    linear-gradient(180deg, rgba(248, 246, 242, 1), rgba(233, 232, 228, 1));
+}
+
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-text);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1.4rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.map-popup {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 16rem;
+}
+
+.map-popup p {
+  margin: 0;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}
+
+.map-popup-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.map-popup-badges span {
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: color-mix(in srgb, var(--color-primary-soft) 60%, white 40%);
+  color: var(--color-primary-ink);
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.map-popup a {
+  color: var(--color-secondary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  border: 3px solid white;
+  box-shadow: 0 8px 20px rgba(37, 26, 1, 0.22);
+}
+
+.map-marker--current {
+  width: 24px;
+  height: 24px;
+  background: var(--color-secondary);
+}
